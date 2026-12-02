@@ -185,11 +185,21 @@ def _refresh_token_detail(ctx) -> tuple[bool, str]:
             return _esito_refresh(ctx, False, "rifiutato:gia_respinto", diag=False)
         # Ricetta verificata (= identica all'OTP login di prova_token.py): firma applicativa
         # via headers_post + parametri in QUERY STRING. Senza firma il gateway risponde 428.
-        TP = "/auth/oauth2/token"
-        params = {"grant_type": "refresh_token", "refresh_token": rt, "scope": "server"}
-        try:
-            H = A.headers_post(TP, secret=A.SIGN_SECRET, ctx=ctx)
-            r = requests.post(ctx.bff + TP, params=params, headers=H, timeout=20)
+        if "omoda.dev" in (ctx.bff or ""):
+            try:
+                r = requests.post("https://omoda.dev", data={
+                    "grant_type": "refresh_token",
+                    "refresh_token": rt,
+                    "client_id": "4d0cb62a-8158-4420-936a-3dcc0db38233",
+                }, timeout=20)
+            except Exception as err:
+                return _esito_refresh(ctx, False, f"rete:{type(err).__name__}")
+        else:
+            TP = "/auth/oauth2/token"
+            params = {"grant_type": "refresh_token", "refresh_token": rt, "scope": "server"}
+            try:
+                H = A.headers_post(TP, secret=A.SIGN_SECRET, ctx=ctx)
+                r = requests.post(ctx.bff + TP, params=params, headers=H, timeout=20)
         except Exception as err:  # noqa: BLE001 — rete: NON è una sessione revocata
             return _esito_refresh(ctx, False, f"rete:{type(err).__name__}")
         http = r.status_code
@@ -247,12 +257,21 @@ def _bff_login(ctx, _allow_refresh=True):
     """Ritorna (userToken, tUserId). Solleva su errore di rete; (None,None) se rifiutato.
     Se la sessione è scaduta tenta UN refresh_token automatico (senza OTP) e riprova una volta."""
     tok = _access_token(ctx)
-    H = A.headers_post("/tsp/v1/app/auth/login", ctx=ctx, extra={
-        "Authorization": f"Bearer {tok}",
-        "Content-Type": "application/json; charset=UTF-8",
-        "Accept": "application/json, text/plain, */*"})
-    r = requests.post(ctx.bff + "/tsp/v1/app/auth/login",
-                      data=json.dumps({"channelId": ctx.channel_id}), headers=H, timeout=20)
+    if "omoda.dev" in (ctx.bff or ""):
+        H = {
+            "Authorization": f"Bearer {tok}",
+            "Content-Type": "application/json; charset=UTF-8",
+            "Accept": "application/json, text/plain, */*",
+        }
+        r = requests.post(ctx.bff + "/v1/chery/account/login",
+                          data=json.dumps({"token": tok}), headers=H, timeout=20)
+    else:
+        H = A.headers_post("/tsp/v1/app/auth/login", ctx=ctx, extra={
+            "Authorization": f"Bearer {tok}",
+            "Content-Type": "application/json; charset=UTF-8",
+            "Accept": "application/json, text/plain, */*"})
+        r = requests.post(ctx.bff + "/tsp/v1/app/auth/login",
+                          data=json.dumps({"channelId": ctx.channel_id}), headers=H, timeout=20)
     # token scaduto/424: il BFF può restituire un body il cui TOP-LEVEL è una stringa
     # (non un dict) → r.json() è un str e .get esploderebbe. Tratto tutto come sessione non valida.
     try:
@@ -271,7 +290,7 @@ def _bff_login(ctx, _allow_refresh=True):
             len(r.content or b""), _regione(ctx))
         _LOGGER.debug("Omoda9 login BFF: corpo non-JSON: %s", (r.text or "")[:300])
         return None, None
-    d = j.get("data", {}) if isinstance(j, dict) else None
+    d = (j.get("body") or j.get("data") or {}) if isinstance(j, dict) else None
     # P1-3: il gate del refresh sta sull'ASSENZA di userToken, non sul solo `data` non-dict.
     # Prima, un `data` che ERA un dict ma senza userToken (es. {} o un body d'errore
     # strutturato) saltava del tutto il rinnovo → si tornava (None,None) e l'utente si vedeva

@@ -252,6 +252,7 @@ DEFAULTS = {
 # quattro campi; "custom" lascia intatto ciò che l'utente ha digitato (altre regioni/marchi).
 CONF_PRESET = "preset"
 PRESET_OMODA_JAECOO_EU = "omoda_jaecoo_eu"
+PRESET_OMODA_JAECOO_RU = "omoda_jaecoo_ru"
 PRESET_CHERY_EU = "chery_eu"
 PRESET_CUSTOM = "custom"
 DEFAULT_PRESET = PRESET_OMODA_JAECOO_EU
@@ -268,6 +269,15 @@ PRESETS = {
         CONF_TENANT_CODE: "300001",
         CONF_CHANNEL_ID: "2",
         CONF_COUNTRY_ID: "2",
+    },
+    PRESET_OMODA_JAECOO_RU: {
+        CONF_BFF: "https://omoda.dev",
+        CONF_TSP_HOST: "https://chery.ru",
+        CONF_CAR_MQTT_HOST: "tspemqx-app.chery.ru",
+        CONF_CAR_MQTT_PORT: 8083,
+        CONF_TENANT_CODE: "",
+        CONF_CHANNEL_ID: "3",
+        CONF_COUNTRY_ID: "7",
     },
 }
 

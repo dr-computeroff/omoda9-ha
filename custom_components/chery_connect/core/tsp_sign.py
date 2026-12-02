@@ -21,8 +21,8 @@ import hashlib
 import base64
 
 # Costanti di REGIONE (environments[0] in Config.java). Default EU, override via env.
-APP_ID     = os.environ.get("TSP_APP_ID", "eu-1")
-APP_SECRET = "EBUJPYr7oDd48C9Te9c755942Y7T48dV293Y4Z931J098X41aYf0"
+APP_ID     = os.environ.get("TSP_APP_ID", "ru-1")
+APP_SECRET = "RQUIP7rCoYd83Hd7792TbX498M4U094Ma9fA4D445A03a7665302"
 TAG_ENCRYPT = "1"          # EU = SHA-256 (NON HMAC)
 
 def half_secret(secret: str = APP_SECRET) -> str:
