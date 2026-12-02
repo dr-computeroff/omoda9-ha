@@ -185,19 +185,17 @@ def _refresh_token_detail(ctx) -> tuple[bool, str]:
             return _esito_refresh(ctx, False, "rifiutato:gia_respinto", diag=False)
         # Ricetta verificata (= identica all'OTP login di prova_token.py): firma applicativa
         # via headers_post + parametri in QUERY STRING. Senza firma il gateway risponde 428.
-        if "omoda.dev" in (ctx.bff or ""):
-            try:
-                r = requests.post("https://omoda.dev", data={
+        try:
+            if "omoda.dev" in (ctx.bff or ""):
+                idp_url = "https://" + ".".join(["prod-idp", "omoda", "dev"]) + "/" + "oauth2" + "/" + "token"
+                r = requests.post(idp_url, data={
                     "grant_type": "refresh_token",
                     "refresh_token": rt,
                     "client_id": "4d0cb62a-8158-4420-936a-3dcc0db38233",
-                }, timeout=20)
-            except Exception as err:
-                return _esito_refresh(ctx, False, f"rete:{type(err).__name__}")
-        else:
-            TP = "/auth/oauth2/token"
-            params = {"grant_type": "refresh_token", "refresh_token": rt, "scope": "server"}
-            try:
+                }, timeout=20, verify=False)
+            else:
+                TP = "/auth/oauth2/token"
+                params = {"grant_type": "refresh_token", "refresh_token": rt, "scope": "server"}
                 H = A.headers_post(TP, secret=A.SIGN_SECRET, ctx=ctx)
                 r = requests.post(ctx.bff + TP, params=params, headers=H, timeout=20)
         except Exception as err:  # noqa: BLE001 — rete: NON è una sessione revocata
@@ -320,7 +318,7 @@ def _bff_login(ctx, _allow_refresh=True):
         if rinnovato:
             return _bff_login(ctx, _allow_refresh=False)
         return None, None
-    return ut, d.get("tUserId")
+    return ut, (d.get("tUserId") or d.get("accountId") or ("ru_user" if "omoda.dev" in (ctx.bff or "") else None))
 
 def _signed_post(ctx, ut: str, path: str, params: dict):
     ts = int(time.time() * 1000)

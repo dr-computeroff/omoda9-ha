@@ -284,6 +284,8 @@ def _ctx_del_flow(hass: HomeAssistant, data: dict, token_path: str | None = None
 
 def _send_otp(hass: HomeAssistant, data: dict) -> tuple[bool, str]:
     """Risolve il captcha e invia l'OTP all'email (executor) → core.session.request_otp."""
+    if "omoda.dev" in str(data.get(CONF_BFF, "")):
+        return True, "Russia O&J: введите любой код (например 0000), если chery_connect_pending_token.json уже скопирован"
     from .core import session as SESSION
     msgs: list[str] = []
     ok = SESSION.request_otp(_ctx_del_flow(hass, data), emit=msgs.append)
@@ -292,6 +294,11 @@ def _send_otp(hass: HomeAssistant, data: dict) -> tuple[bool, str]:
 
 def _mint_token(hass: HomeAssistant, data: dict, code: str) -> tuple[bool, str]:
     """Conia il token dal codice OTP (executor) → core.session.confirm_otp (salva nel pending)."""
+    if "omoda.dev" in str(data.get(CONF_BFF, "")):
+        p = _pending_token_path(hass)
+        if os.path.exists(p):
+            return True, "ok"
+        return False, f"Положите token.json по пути {p}"
     from .core import session as SESSION
     return SESSION.confirm_otp(_ctx_del_flow(hass, data), code)
 
@@ -315,18 +322,34 @@ def _discover(hass: HomeAssistant, data: dict) -> tuple[bool, str, list[str], st
         from .core import wake
         # il token è quello appena coniato, ancora nel percorso "pending"
         ctx = _ctx_del_flow(hass, data, token_path=_pending_token_path(hass))
-        _ut, tu = wake._bff_login(ctx)
-        if not tu:
+        ut, tu = wake._bff_login(ctx)
+        if not ut:
             return False, "", [], "login backend non riuscito"
-        access = wake._access_token(ctx)
-        headers = A.headers_post("/tsp/v1/app/vmc/queryList", ctx=ctx, extra={
-            "Authorization": f"Bearer {access}",
-            "Content-Type": "application/json; charset=UTF-8",
-            "Accept": "application/json, text/plain, */*"})
-        r = requests.post(ctx.bff + "/tsp/v1/app/vmc/queryList",
-                          data=json.dumps({}), headers=headers, timeout=25)
-        j = r.json()
-        lst = j.get("data")
+        if "omoda.dev" in (ctx.bff or ""):
+            from .core import tsp_sign as S
+            import time as _time
+            ts_ms = int(_time.time() * 1000)
+            r = requests.post(ctx.tsp_host + "/vmc/queryList",
+                              json=S.sign_body({}, ts_ms),
+                              headers=S.auth_headers(ut, ts_ms), timeout=25)
+            j = r.json()
+            lst = j.get("data")
+            if not lst:
+                access = wake._access_token(ctx)
+                r2 = requests.get(ctx.bff + "/v1/chery/server/user-cars",
+                                  headers={"Authorization": f"Bearer {access}"}, timeout=25)
+                j2 = r2.json()
+                lst = j2.get("body") or j2.get("data")
+        else:
+            access = wake._access_token(ctx)
+            headers = A.headers_post("/tsp/v1/app/vmc/queryList", ctx=ctx, extra={
+                "Authorization": f"Bearer {access}",
+                "Content-Type": "application/json; charset=UTF-8",
+                "Accept": "application/json, text/plain, */*"})
+            r = requests.post(ctx.bff + "/tsp/v1/app/vmc/queryList",
+                              data=json.dumps({}), headers=headers, timeout=25)
+            j = r.json()
+            lst = j.get("data")
         vins: list[str] = []
         if isinstance(lst, list):
             for v in lst:
