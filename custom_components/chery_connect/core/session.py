@@ -217,10 +217,10 @@ def _riga_utile(out: str, rc: int) -> str:
 
 
 def request_otp(ctx, emit=lambda m: None):
-    """Invia il codice OTP all'utente (email o SMS). True se l'invio è andato a buon fine."""
+    """Invia il codice OTP all'utente (email o SMS). True se l'отправка: è andato a buon fine."""
     src_dir, timeout = ctx.src_dir, _timeout()
     phone = _is_phone(ctx)
-    # ramo mobile (SMS) vs email — l'invio SMS supera il WAF con la scala di client TLS di
+    # ramo mobile (SMS) vs email — l'отправка: SMS supera il WAF con la scala di client TLS di
     # `core/tls_client.py` (nessuna dipendenza obbligatoria: vedi lì il perché)
     cmd = ["login_omoda.py", "invia-sms"] if phone else ["login_omoda.py", "invia"]
     # ⚠️ MASCHERATI ENTRAMBI i rami. Qui il telefono era mascherato e l'e-mail no, nella
@@ -231,28 +231,28 @@ def request_otp(ctx, emit=lambda m: None):
     # `diagnostics.py` prometteva già «email → oscurata»: era falsa a partire da questa riga.
     dove = (f"al numero {mask.numero_con_prefisso(ctx.phone, ctx.area_code)}" if phone
             else f"alla mail {mask.indirizzo_email(ctx.email)}")
-    emit(f"invio codice OTP {('via SMS ' if phone else '')}…")
+    emit(f"отправка: codice OTP {('via SMS ' if phone else '')}…")
     try:
         # identità via env (P1-4), non in argv: login_omoda.py rilegge OMODA_EMAIL / OMODA_PHONE.
         r = subprocess.run([PYEXE, *cmd],
                            cwd=src_dir, capture_output=True, text=True, timeout=timeout,
                            env=_subenv(ctx))
     except subprocess.TimeoutExpired:
-        emit("timeout invio OTP — riprova")
-        _LOGGER.warning("Omoda9 login: timeout invio OTP (%s)", "SMS" if phone else "email")
+        emit("timeout отправка: OTP — riprova")
+        _LOGGER.warning("Omoda9 login: timeout отправка: OTP (%s)", "SMS" if phone else "email")
         return False
     out = (r.stdout or "") + (r.stderr or "")
     # LOG per il debug/supporto: l'output del sottoprocesso (stato HTTP, chiave server, captcha).
     # ⚠️ DEBUG, non INFO: a INFO finirebbe in home-assistant.log di serie, e quel file l'utente
     # lo allega alle issue pubbliche. Il numero è già mascherato alla sorgente (login_omoda._mask)
     # ma il livello resta debug per prudenza: chi deve diagnosticare alza il livello e basta.
-    _LOGGER.debug("Omoda9 login: invio OTP (%s) rc=%s\n%s",
+    _LOGGER.debug("Omoda9 login: отправка: OTP (%s) rc=%s\n%s",
                   "SMS" if phone else "email", r.returncode, out.strip())
     # H7: esito su returncode + sentinella stabile, non su sottostringhe localizzate
     if r.returncode == 0 and "RESULT: OK" in out:
         emit(f"{'📱' if phone else '📧'} Codice inviato {dove} — inseriscilo nel campo «Codice OTP» e premi «Conferma»")
         return True
-    emit(f"invio OTP fallito: {_riga_utile(out, r.returncode)[:120]}")
+    emit(f"отправка: OTP fallito: {_riga_utile(out, r.returncode)[:120]}")
     return False
 
 

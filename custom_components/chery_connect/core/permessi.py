@@ -411,7 +411,7 @@ def _giorni(body: dict, campo: str) -> list | None:
 
 
 def ciclo_non_autorizzato(endpoint: str, body: dict, perms: dict) -> str | None:
-    """Messaggio da mostrare PRIMA dell'invio se il ciclo scelto non è autorizzato, altrimenti None.
+    """Messaggio da mostrare PRIMA dell'отправка: se il ciclo scelto non è autorizzato, altrimenti None.
 
     Non corregge nulla di proposito: gli unici rimedi possibili sarebbero cambiare i giorni scelti
     dall'utente o togliere la lista, e un piano che parte in giorni che nessuno ha chiesto è

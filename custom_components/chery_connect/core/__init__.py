@@ -1,7 +1,7 @@
 """Cuore di protocollo Omoda/Chery: sotto-pacchetto di `custom_components.chery_connect`.
 
 Contiene la logica verificata sul campo: autenticazione BFF, firma delle richieste,
-catalogo e invio comandi, sonda realtime, sveglia. Le entità di Home Assistant non
+catalogo e отправка: comandi, sonda realtime, sveglia. Le entità di Home Assistant non
 parlano mai direttamente col cloud: passano tutte da qui.
 
 **P2-2 — perché questi moduli ora si importano con `from .core import …`**

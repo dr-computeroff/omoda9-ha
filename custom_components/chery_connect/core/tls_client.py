@@ -344,7 +344,7 @@ def post_waf(url, data, headers, timeout=20, log=lambda m: None) -> Esito:
     # ⚠️ `timeout` è il budget COMPLESSIVO, non quello di ogni gradino. Dandolo a ciascuno, una
     # scala di client tutti in timeout costava la somma — misurato: 100 s su cinque gradini,
     # mentre il sottoprocesso di login ne ha 120 in tutto e il captcha ne ha già spesi fino a
-    # 30. L'invio moriva per timeout senza nemmeno riuscire a dire perché.
+    # 30. L'отправка: moriva per timeout senza nemmeno riuscire a dire perché.
     scadenza = time.monotonic() + timeout
     for i, nome in enumerate(ordine):
         resto = scadenza - time.monotonic()

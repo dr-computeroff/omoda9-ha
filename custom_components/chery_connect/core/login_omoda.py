@@ -37,12 +37,12 @@ def _motivo(testo):
 BFF = os.environ.get("OMODA_BFF", "https://legend-oj.omodaauto.nl/api")   # regione (default EU)
 SECRET = "5c7af05e6fbf562842ef483ee96e06a0"
 NONCE = "chery_legend_marketing"
-# Lingua dell'invio OTP (header Accept-Language) → lingua di e-mail/SMS del codice. Default it-IT
+# Lingua dell'отправка: OTP (header Accept-Language) → lingua di e-mail/SMS del codice. Default it-IT
 # (comportamento storico); il coordinator/config_flow passa `OMODA_LANGUAGE` nell'ambiente.
 ACCEPT_LANGUAGE = os.environ.get("OMODA_LANGUAGE", "it-IT")
 def _md5(s): return hashlib.md5(s.encode()).hexdigest()
 
-# L'invio SMS (`sendSmsCode`) è l'UNICO endpoint dietro il WAF Aliyun, che filtra
+# L'отправка: SMS (`sendSmsCode`) è l'UNICO endpoint dietro il WAF Aliyun, che filtra
 # sull'impronta TLS del client: `requests` con le impostazioni di serie viene servito con la
 # pagina anti-bot. La scala di client che supera il filtro sta in `tls_client.py`, insieme alle
 # misure che la giustificano; qui si usa e basta. Captcha, `sendMailCode` e `oauth2/token` NON
@@ -86,7 +86,7 @@ def invia(email):
         _motivo("indirizzo e-mail non riconosciuto come account: controlla quello registrato "
                 "nell'app ufficiale")
     else:
-        _motivo(f"il server ha rifiutato la richiesta di invio (key={j.get('key')})")
+        _motivo(f"il server ha rifiutato la richiesta di отправка: (key={j.get('key')})")
     return False
 
 def _mask(numero):
@@ -97,7 +97,7 @@ def _mask(numero):
 
 def invia_sms(mobile, area="39"):
     mobile = mobile.lstrip("+").replace(" ", "")
-    print(f"[SMS] invio codice al numero +{area} {_mask(mobile)}")
+    print(f"[SMS] отправка: codice al numero +{area} {_mask(mobile)}")
     print("Risolvo il captcha…")
     cv = C.risolvi()
     if not cv:
@@ -129,7 +129,7 @@ def invia_sms(mobile, area="39"):
     if j.get("ok") or j.get("key") == "operation.successful":
         print("✅ Codice SMS inviato.")
         return True
-    _motivo(f"il server ha rifiutato la richiesta di invio (key={j.get('key')})")
+    _motivo(f"il server ha rifiutato la richiesta di отправка: (key={j.get('key')})")
     return False
 
 # combinazioni oauth2/token da provare (codeId NON serve)

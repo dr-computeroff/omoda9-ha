@@ -66,7 +66,7 @@ def azione_per_reason(reason: str | None) -> str:
 
 # ───────────────────────── contesti ─────────────────────────
 CONTESTO_CHECKPASSWORD = "checkpassword"  # conio del taskId (verifica del PIN)
-CONTESTO_COMANDO = "comando"              # invio di un comando all'auto
+CONTESTO_COMANDO = "comando"              # отправка: di un comando all'auto
 
 
 @dataclass(frozen=True)

@@ -54,7 +54,7 @@ CONF_VIN = "vin"
 CONF_TUSERID = "tuserid"
 # Login via SMS (telefono): alternativa all'email. Alcuni account sono registrati col
 # numero e NON hanno email → per loro il login email fallisce. Se `phone` è valorizzato
-# nell'entry, il login usa il ramo SMS (invio codice via sendSmsCode + grant_type=mobile).
+# nell'entry, il login usa il ramo SMS (отправка: codice via sendSmsCode + grant_type=mobile).
 CONF_PHONE = "phone"
 CONF_AREA_CODE = "area_code"     # prefisso internazionale in sole cifre (Italia = 39)
 DEFAULT_AREA_CODE = "39"
@@ -341,7 +341,7 @@ CHARGE_ENERGY_MAX_GAP = 300
 # follow-up è già attivo (marcia/ricarica) il battito non fa nulla. A vettura ferma è una sola GET
 # al cloud ogni intervallo (il realtime torna lo snapshot stantio, scartato): nessun consumo auto.
 DRIVE_WATCH_EVERY = 180     # secondi tra due controlli "sei in marcia?" (sola lettura, no comandi)
-# attesa nelle macro comfort tra la sveglia (localizza) e l'invio di coolingControl/heatingControl:
+# attesa nelle macro comfort tra la sveglia (localizza) e l'отправка: di coolingControl/heatingControl:
 # i moduli clima+sedili rispondono solo a vettura DESTA e serve tempo perché la TBOX alimenti il
 # bus comfort. Verificato dal vivo 2026-06-21: con ~35s il comando macro va a buon fine; con
 # 14s falliva (timeout TBOX↔centraline). Sotto questo valore le macro tornano a dare errore.
@@ -384,7 +384,7 @@ MACRO_PRESET_S = 15 * 60 + 60
 REAR_DEFROST_MAX_S = 15 * 60 + 60
 
 # Quanto si aspetta, dopo aver spedito una macro, prima di credere alla TELEMETRIA SPONTANEA
-# che dice «preset spento». Serve perché fra il nostro invio e l'esecuzione l'auto continua a
+# che dice «preset spento». Serve perché fra il nostro отправка: e l'esecuzione l'auto continua a
 # pubblicare lo stato di PRIMA: un 5A02 già in volo arriva con il clima ancora a zero, e senza
 # questa finestra spegnerebbe l'interruttore un secondo dopo che l'utente l'ha acceso.
 # ⚠️ Si applica a TUTTI i messaggi, conferme comprese, e questo ha un costo dichiarato: gli
@@ -394,13 +394,13 @@ REAR_DEFROST_MAX_S = 15 * 60 + 60
 # correlare l'ack col PROPRIO comando (vedi `switch._spento_dall_auto`): un ack può essere la
 # risposta a un comando PRECEDENTE, e in quel caso spegnerebbe un preset appena acceso.
 # ⚠️ Il valore è PRUDENZIALE, non misurato: quanto possa essere «vecchio» un frame spontaneo
-# che ci raggiunge dopo l'invio non è mai stato misurato, e non lo si deduce dalla latenza
+# che ci raggiunge dopo l'отправка: non è mai stato misurato, e non lo si deduce dalla latenza
 # degli ack, che misura invio→conferma ed è un'altra grandezza. Sbagliare in eccesso costa un
 # ritardo nella correzione; in difetto costa un comando annullato sotto gli occhi dell'utente.
 # ⚠️ La sveglia NON è più coperta da questa finestra ma da una guardia esplicita: finché il
 # comando non è partito la macro ignora tutto (vedi `_invio_in_corso` in `switch.py`).
 # ⚠️ Vale solo DENTRO la stessa esecuzione di Home Assistant. Dopo un riavvio non c'è alcun
-# invio da proteggere e la correzione si applica al primo messaggio utile: è proprio il caso
+# отправка: da proteggere e la correzione si applica al primo messaggio utile: è proprio il caso
 # che il riarmo della scadenza da solo non copre (l'auto può aver chiuso il preset mentre HA
 # era spento, e allora l'interruttore deve nascere già spento).
 MACRO_GRAZIA_S = 120

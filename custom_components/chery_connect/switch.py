@@ -357,7 +357,7 @@ class Omoda9ClimaMacroSwitch(Omoda9OptimisticMixin, Omoda9Entity, SwitchEntity, 
         # riporta la macro a OFF è la scadenza, e prima non veniva riarmata → dopo un riavvio
         # (o un aggiornamento HACS) l'interruttore restava acceso a tempo indeterminato,
         # annunciando un preset finito da un pezzo. `last_changed` è già in RestoreEntity.
-        # NB: `last_changed` è l'ultimo cambio di STATO, non l'ultimo invio — chi ripreme ON
+        # NB: `last_changed` è l'ultimo cambio di STATO, non l'ultimo отправка: — chi ripreme ON
         # su una macro già accesa non lo fa avanzare, quindi la scadenza ripristinata può
         # essere più corta del vero. L'errore è nella direzione sicura (si spegne prima).
         resto = MACRO_PRESET_S - (dt_util.utcnow() - last.last_changed).total_seconds()
@@ -444,7 +444,7 @@ class Omoda9ClimaMacroSwitch(Omoda9OptimisticMixin, Omoda9Entity, SwitchEntity, 
         # quando l'auto si sveglia e pubblica il suo stato di PRIMA.
         if self._invio_in_corso:
             return
-        # Dopo l'invio si aspetta prima di credere alla telemetria: l'auto continua a
+        # Dopo l'отправка: si aspetta prima di credere alla telemetria: l'auto continua a
         # pubblicare lo stato vecchio finché non esegue.
         #
         # ⚠️ Qui c'era un'eccezione per le CONFERME dell'auto — «una conferma è la risposta a
@@ -586,7 +586,7 @@ class Omoda9ClimaMacroSwitch(Omoda9OptimisticMixin, Omoda9Entity, SwitchEntity, 
                 # l'auto chiude il preset dopo ~15 min → riporta lo switch a OFF da solo
                 self._arma_scadenza(MACRO_PRESET_S)
         finally:
-            # ⚠️ `finally` e non tre `return`: fra la pressione e l'invio ci sono fino a 35
+            # ⚠️ `finally` e non tre `return`: fra la pressione e l'отправка: ci sono fino a 35
             # secondi di attesa, ed è la finestra più larga del componente. Un task annullato
             # lì dentro (automazione in `mode: restart`, chiamata di servizio interrotta,
             # reload dell'entry) solleva `CancelledError`, che deriva da `BaseException` e non

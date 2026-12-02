@@ -98,7 +98,7 @@ def _reason_line(detail: str | None) -> str:
     return f"\n\n⚠️ Motivo: {detail}" if detail else ""
 
 
-# Client TLS di RIPIEGO per il solo invio SMS. L'endpoint `sendSmsCode` è dietro un WAF che
+# Client TLS di RIPIEGO per il solo отправка: SMS. L'endpoint `sendSmsCode` è dietro un WAF che
 # filtra sull'impronta TLS del client; la strada normale è `core/tls_client.py`, che ottiene
 # l'impronta giusta con la libreria standard sopra `requests` — già nel manifest, nulla da
 # scaricare, uguale su ogni processore. `curl_cffi` serve solo se un giorno quella strada
@@ -148,7 +148,7 @@ async def _assicura_client_sms(hass: HomeAssistant) -> bool:
         await async_process_requirements(hass, DOMAIN, [SMS_CLIENT_REQ], is_built_in=False)
         return True
     except Exception as e:  # noqa: BLE001  — RequirementsNotFound e qualsiasi errore di pip
-        _LOGGER.warning("Omoda9: impossibile installare %s (client TLS di ripiego per l'invio "
+        _LOGGER.warning("Omoda9: impossibile installare %s (client TLS di ripiego per l'отправка: "
                         "SMS): %s", SMS_CLIENT_REQ, e)
         return False
 
@@ -197,7 +197,7 @@ def _normalizza_telefono(numero: str | None, prefisso: str | None) -> tuple[str,
     qualsiasi zero. Facendolo dopo, `0039…` non corrispondeva mai al prefisso paese e usciva
     col prefisso duplicato dentro il numero.
 
-    ⚠️ IDEMPOTENZA, non un vezzo: dopo un invio fallito il form viene ri-proposto **coi valori
+    ⚠️ IDEMPOTENZA, non un vezzo: dopo un отправка: fallito il form viene ri-proposto **coi valori
     già normalizzati**, quindi questa funzione riceve regolarmente la propria uscita. L'uscita
     non contiene più `+` né zeri iniziali, quindi nessuno dei due tagli può riscattare: è
     idempotente per costruzione, non per fortuna.
@@ -530,7 +530,7 @@ class Omoda9ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         ok, msg = await self.hass.async_add_executor_job(_send_otp, self.hass, self._data)
         if ok:
             return await self.async_step_otp()
-        _LOGGER.warning("Omoda9: invio OTP fallito: %s", msg)
+        _LOGGER.warning("Omoda9: отправка: OTP fallito: %s", msg)
         # Ripropone quanto già digitato: senza questo i campi tornano vuoti e — peggio — i
         # parametri di REGIONE tornano ai default europei. Un utente fuori dall'Europa che
         # non se ne accorge riprova con gli endpoint sbagliati, e se poi riesce si ritrova
@@ -768,7 +768,7 @@ class Omoda9ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         ⚠️ Il numero viene SVUOTATO, non lasciato lì: il canale attivo è «telefono se c'è un
         numero, altrimenti e-mail» (`core/session._is_phone`), quindi un numero dimenticato in
-        configurazione continuerebbe a dirottare l'invio dell'OTP sull'SMS. L'indirizzo invece
+        configurazione continuerebbe a dirottare l'отправка: dell'OTP sull'SMS. L'indirizzo invece
         resta salvato anche quando si sceglie l'SMS, così tornare indietro è a due tap."""
         entry = self._entry_da_riconfigurare()
         errors: dict[str, str] = {}
@@ -798,7 +798,7 @@ class Omoda9ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         NB: cambiare canale non tocca il token in corso — la sessione resta valida finché non
         scade. Cambia solo dove arriverà il prossimo codice. E se il numero non risulta
-        associato all'account Omoda, l'invio fallirà con un messaggio esplicito: si torna
+        associato all'account Omoda, l'отправка: fallirà con un messaggio esplicito: si torna
         all'e-mail da questo stesso menu, senza aver perso niente."""
         entry = self._entry_da_riconfigurare()
         errors: dict[str, str] = {}
@@ -830,10 +830,10 @@ class Omoda9ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     # REGOLA: aprire questa pagina non manda MAI un codice. L'OTP parte solo quando
     # l'utente sceglie esplicitamente «Inviami un codice nuovo».
     #
-    # Prima l'invio era implicito nell'apertura del flow, e il flow si ricrea a OGNI
+    # Prima l'отправка: era implicito nell'apertura del flow, e il flow si ricrea a OGNI
     # avvio di Home Assistant finché la sessione è morta: riavviare HA tre volte voleva
     # dire tre mail non richieste. Peggio, non c'era modo di chiedere un codice fresco —
-    # il reinvio era nascosto dietro «lascia il campo vuoto e invia», ma il campo è
+    # il reотправка: era nascosto dietro «lascia il campo vuoto e invia», ma il campo è
     # obbligatorio e il frontend rifiuta l'invio: vicolo cieco, con in mano solo un
     # codice ormai scaduto.
     async def async_step_reauth(self, entry_data: dict[str, Any] | None = None):
@@ -867,7 +867,7 @@ class Omoda9ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_reauth_confirm(self, user_input: dict[str, Any] | None = None):
         """Menu della riautenticazione: due strade esplicite, nessun effetto collaterale.
 
-        È anche il punto di ritorno dopo un codice sbagliato o un invio fallito: da qui
+        È anche il punto di ritorno dopo un codice sbagliato o un отправка: fallito: da qui
         si può SEMPRE chiedere un codice nuovo, quindi non si resta mai in trappola."""
         entry, coordinator = self._reauth_targets()
         if entry is None or coordinator is None:
@@ -951,13 +951,13 @@ class Omoda9ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if not ok:
             # Si torna al menu con il motivo in chiaro: riprovare è a un tap.
             self._reauth_reason = _reason_line(detail)
-            _LOGGER.warning("Omoda9: reauth, invio OTP fallito: %s", detail)
+            _LOGGER.warning("Omoda9: reauth, отправка: OTP fallito: %s", detail)
             return await self.async_step_reauth_confirm()
         self._reauth_reason = ""
         return await self.async_step_enter_code()
 
     async def async_step_enter_code(self, user_input: dict[str, Any] | None = None):
-        """Inserimento del codice ricevuto via email (nessun invio implicito qui)."""
+        """Inserimento del codice ricevuto via email (nessun отправка: implicito qui)."""
         entry, coordinator = self._reauth_targets()
         if entry is None or coordinator is None:
             return self.async_abort(reason="reauth_no_entry")

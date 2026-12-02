@@ -1064,7 +1064,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
         if result == "5":
             return "Comando in esecuzione sull'auto… ⏳"
         if result in ("1", "2"):
-            return "Comando eseguito e confermato dall'auto ✅"
+            return "Команда выполнена и подтверждена автомобилем ✅"
         return f"Conferma ricevuta dall'auto (codice esito {result or '?'})"[:255]
 
     def _update(self, patch: dict) -> None:
@@ -1224,7 +1224,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
         # restava chiusa PER SEMPRE (nessun watchdog, nessuna auto-guarigione) e ogni comando
         # successivo — compresi quelli del poll automatico — falliva dopo 30 secondi con
         # «L'auto è ancora impegnata», fino al riavvio di Home Assistant. Basta un'automazione
-        # in `mode: restart` che si ri-attivi mentre l'invio è in volo.
+        # in `mode: restart` che si ri-attivi mentre l'отправка: è in volo.
         # Con la bandiera + `finally` il rilascio è UNO solo ed è per costruzione impossibile
         # farlo due volte (`asyncio.Lock.release()` su un lock non preso solleva RuntimeError).
         # ⚠️ Rilasciare non ferma il thread dell'executor: il comando parte comunque verso
@@ -1247,7 +1247,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
             self._instrada_rimedio(err)
             raise
         finally:
-            # invio non andato a buon fine (errore, cancellazione, arresto): libera lo slot.
+            # отправка: non andato a buon fine (errore, cancellazione, arresto): libera lo slot.
             # In caso di successo NON si rilascia qui: lo slot resta occupato ancora un po',
             # ed è `_hold_then_release` a restituirlo dopo la pausa di rispetto.
             if not consegnato:
@@ -1952,7 +1952,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
         from .core import session as SESSION
         msgs: list[str] = []
         ok = bool(SESSION.request_otp(self.ctx, emit=msgs.append))
-        detail = msgs[-1] if msgs else ("richiesta inviata" if ok else "invio non riuscito")
+        detail = msgs[-1] if msgs else ("richiesta inviata" if ok else "отправка: non riuscito")
         self._update({"session_detail": detail})
         return ok, detail
 

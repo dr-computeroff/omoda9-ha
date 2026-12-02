@@ -99,7 +99,7 @@ class CoreCtx:
     tuserid: str = ""
     pin: str = ""
     email: str = ""
-    # Login via SMS: se `phone` è valorizzato il login usa il ramo mobile (invio via
+    # Login via SMS: se `phone` è valorizzato il login usa il ramo mobile (отправка: via
     # sendSmsCode + grant_type=mobile) invece dell'email. `area_code` = prefisso in cifre.
     phone: str = ""
     area_code: str = "39"

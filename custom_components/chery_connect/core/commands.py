@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-commands.py — Catalogo + invio dei comandi auto Omoda 9 (tspconsole EU REST).
+commands.py — Catalogo + отправка: dei comandi auto Omoda 9 (tspconsole EU REST).
 
 Riusa la catena verificata in S24:
   - userToken via  wake._bff_login()      (token OTP in token.json, refresh automatico)
@@ -775,7 +775,7 @@ def send(ctx, cmd_key, emit=lambda m: None, params=None, avvisa=None):
        ascolta pubblica ogni passaggio sullo stesso stato di Home Assistant, quindi il
        messaggio successivo — che arriva pochi millisecondi dopo — copre il precedente.
        Misurato sul campo il 2026-08-10: «durata 25′ non ammessa → uso 15′» è rimasto
-       leggibile **12 millisecondi** prima di sparire sotto «invio Clima acceso…». Gli avvisi
+       leggibile **12 millisecondi** prima di sparire sotto «отправка: Clima acceso…». Gli avvisi
        passano da entrambi i canali (il chiamante inoltra ad `emit`), ma chi ascolta `avvisa`
        può conservarli e riattaccarli all'esito finale, che è l'unica riga che resta.
        Predefinito = `emit`: chi non distingue i due canali si comporta esattamente come prima."""
@@ -909,7 +909,7 @@ def send(ctx, cmd_key, emit=lambda m: None, params=None, avvisa=None):
         payload = json.dumps(m, separators=(",", ":"), ensure_ascii=False).encode()
         headers = {"Authorization": token, "timestamp": str(ts),
                    "Content-Type": "application/json; charset=utf-8", "User-Agent": "okhttp/4.9.2"}
-        emit(f"invio {c['name']} (taskId:{src})…")
+        emit(f"отправка: {c['name']} (taskId:{src})…")
         req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=20) as resp:
@@ -920,7 +920,7 @@ def send(ctx, cmd_key, emit=lambda m: None, params=None, avvisa=None):
             status = e.code
         except Exception as e:
             emit(f"errore rete: {e}")
-            raise CommandError(f"Errore di rete durante l'invio del comando: {e}")
+            raise CommandError(f"Errore di rete durante l'отправка: del comando: {e}")
 
         code = None
         try:
