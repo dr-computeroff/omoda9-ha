@@ -261,7 +261,7 @@ def _bff_login(ctx, _allow_refresh=True):
             "Content-Type": "application/json; charset=UTF-8",
             "Accept": "application/json, text/plain, */*",
         }
-        r = requests.post(ctx.bff + "/v1/chery/account/login",
+        r = requests.post(ctx.bff + "/telematics/v1/chery/account/login",
                           data=json.dumps({"token": tok}), headers=H, timeout=20)
     else:
         H = A.headers_post("/tsp/v1/app/auth/login", ctx=ctx, extra={

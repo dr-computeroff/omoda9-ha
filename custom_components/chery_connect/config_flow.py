@@ -326,20 +326,11 @@ def _discover(hass: HomeAssistant, data: dict) -> tuple[bool, str, list[str], st
         if not ut:
             return False, "", [], "login backend non riuscito"
         if "omoda.dev" in (ctx.bff or ""):
-            from .core import tsp_sign as S
-            import time as _time
-            ts_ms = int(_time.time() * 1000)
-            r = requests.post(ctx.tsp_host + "/vmc/queryList",
-                              json=S.sign_body({}, ts_ms),
-                              headers=S.auth_headers(ut, ts_ms), timeout=25)
+            access = wake._access_token(ctx)
+            r = requests.get(ctx.bff + "/telematics/v1/chery/vehicle",
+                             headers={"Authorization": f"Bearer {access}"}, timeout=25)
             j = r.json()
-            lst = j.get("data")
-            if not lst:
-                access = wake._access_token(ctx)
-                r2 = requests.get(ctx.bff + "/v1/chery/server/user-cars",
-                                  headers={"Authorization": f"Bearer {access}"}, timeout=25)
-                j2 = r2.json()
-                lst = j2.get("body") or j2.get("data")
+            lst = j.get("body") or j.get("data")
         else:
             access = wake._access_token(ctx)
             headers = A.headers_post("/tsp/v1/app/vmc/queryList", ctx=ctx, extra={

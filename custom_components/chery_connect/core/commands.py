@@ -418,14 +418,33 @@ def _checkpassword(ctx, tuid, tentativo):
         # MED: il BFF può restituire un top-level non-dict (stringa) → normalizza a {}
         return j if isinstance(j, dict) else {}
 
-    bff("/tsp/v1/app/vmc/queryList", {})
-    bff("/tsp/v1/app/vmc/setVecDefault", {"vin": ctx.vin})
-    plain = hashlib.md5(ctx.pin.encode()).hexdigest()
-    password = A.sm4_code(plain, "padRight32")
-    j = bff("/tsp/v1/app/cpm/checkPassword",
-            {"vin": ctx.vin, "tUserId": str(tuid), "channelId": ctx.channel_id,
-             "password": password, "needDecode": 0, "scene": 0, "type": 0})
-    data = j.get("data") if isinstance(j.get("data"), dict) else {}
+    if "omoda.dev" in (ctx.bff or ""):
+        auth_h = {"Authorization": f"Bearer {access}", "Content-Type": "application/json"}
+        requests.patch(ctx.bff + "/telematics/v1/chery/vehicle/primary",
+                       json={"vin": ctx.vin}, headers=auth_h, timeout=20)
+        r_cp = requests.post(ctx.bff + "/telematics/v1/chery/vehicle/check-password",
+                             json={"vin": ctx.vin, "password": str(ctx.pin), "scene": 0, "type": 0},
+                             headers=auth_h, timeout=25)
+        j = r_cp.json() if r_cp.headers.get("content-type", "").startswith("application/json") else {}
+        data = (j.get("body") or j.get("data") or {}) if isinstance(j, dict) else {}
+        if not (data.get("taskId") or j.get("taskId")):
+            r_tid = requests.get(ctx.bff + "/telematics/v1/chery/vehicle/task_id",
+                                 params={"vin": ctx.vin}, headers=auth_h, timeout=20)
+            j_tid = r_tid.json() if r_tid.headers.get("content-type", "").startswith("application/json") else {}
+            b_tid = (j_tid.get("body") or j_tid.get("data") or {}) if isinstance(j_tid, dict) else {}
+            if isinstance(b_tid, str):
+                data = {"taskId": b_tid}
+            elif isinstance(b_tid, dict):
+                data.update(b_tid)
+    else:
+        bff("/tsp/v1/app/vmc/queryList", {})
+        bff("/tsp/v1/app/vmc/setVecDefault", {"vin": ctx.vin})
+        plain = hashlib.md5(ctx.pin.encode()).hexdigest()
+        password = A.sm4_code(plain, "padRight32")
+        j = bff("/tsp/v1/app/cpm/checkPassword",
+                {"vin": ctx.vin, "tUserId": str(tuid), "channelId": ctx.channel_id,
+                 "password": password, "needDecode": 0, "scene": 0, "type": 0})
+        data = j.get("data") if isinstance(j.get("data"), dict) else {}
     tid = data.get("taskId") or j.get("taskId")
     if tid:
         tentativo.riuscito()      # il PIN è corretto → la soglia riparte da zero
