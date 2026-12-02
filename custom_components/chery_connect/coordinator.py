@@ -758,6 +758,14 @@ class Omoda9Coordinator(DataUpdateCoordinator):
         # import qui (executor): a livello modulo causa un blocking-call warning nel loop.
         import paho.mqtt.client as mqtt
 
+        if not self.tuserid or self.tuserid == "ru_user":
+            try:
+                from .core import wake as _wake
+                _ut, _tu = _wake._bff_login(self._build_ctx())
+                if _tu and _tu != "ru_user":
+                    self.tuserid = str(_tu)
+            except Exception:
+                pass
         seed = os.environ.get("CAR_SEED", CAR_SEED)
         car_user = self.tuserid
         car_pass = hashlib.md5((self.tuserid + seed).encode()).hexdigest()

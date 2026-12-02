@@ -318,7 +318,18 @@ def _bff_login(ctx, _allow_refresh=True):
         if rinnovato:
             return _bff_login(ctx, _allow_refresh=False)
         return None, None
-    return ut, (d.get("tUserId") or d.get("accountId") or ("ru_user" if "omoda.dev" in (ctx.bff or "") else None))
+    tuid = d.get("tUserId") or d.get("accountId")
+    if not tuid and ut and "." in str(ut):
+        try:
+            import base64 as _b64
+            _p = str(ut).split(".")[1]
+            _p += "=" * (-len(_p) % 4)
+            _sub = json.loads(_b64.urlsafe_b64decode(_p)).get("sub", "{}")
+            _sub_j = json.loads(_sub) if isinstance(_sub, str) else (_sub or {})
+            tuid = str(_sub_j.get("userId") or "")
+        except Exception:
+            pass
+    return ut, (tuid or ("ru_user" if "omoda.dev" in (ctx.bff or "") else None))
 
 def _signed_post(ctx, ut: str, path: str, params: dict):
     ts = int(time.time() * 1000)
