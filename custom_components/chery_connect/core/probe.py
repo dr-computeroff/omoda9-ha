@@ -106,7 +106,7 @@ def probe_once(ctx, publish, force=False, on_data=None):
                     "wait_s": int(COOLDOWN_S - (now - ultima))}
         ctx.stato.ultima_sonda_ts = now
 
-        publish("🛰️ Sonda posizione: l'auto è sveglia, provo a leggere GPS/realtime…")
+        publish("🛰️ Опрос позиции: авто на связи, читаем данные…")
         ut, tu = W._bff_login(ctx)
         if not ut:
             publish("🔑 Sonda: sessione scaduta (rifai login OTP). Riprovo al prossimo risveglio")
@@ -145,7 +145,7 @@ def probe_once(ctx, publish, force=False, on_data=None):
         if got1 or got2:
             if rich:
                 bits = ", ".join(f"{k}={v}" for k, v in rich.items())
-                publish(f"🟢🛰️ SVOLTA: dati realtime ricevuti ad auto sveglia! {bits}")
+                publish(f"🟢🛰️ УСПЕХ: данные получены от авто! {bits}")
             else:
                 publish("🟢🛰️ Sonda: dati ricevuti ad auto sveglia")
             return {"ok": True, "online": True, "got_data": True,

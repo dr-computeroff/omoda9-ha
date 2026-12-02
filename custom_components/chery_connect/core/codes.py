@@ -16,7 +16,7 @@ qui è quello più ricorrente/utile; ogni chiamante può aggiungere contesto.
 # Codice → frase leggibile (italiano, per non tecnici).
 CODE_MEANING = {
     "000000": "ok ✅",
-    "A00079": "comando accettato ✅",
+    "A00079": "команда принята ✅",
     # A00082: l'auto è OCCUPATA (processa un comando alla volta) → il comando NON è stato
     # eseguito. Transitorio: riprovare tra qualche secondo (verificato live 2026-06-21).
     "A00082": "auto occupata ⏳ (un altro comando è in corso) — riprova tra qualche secondo",

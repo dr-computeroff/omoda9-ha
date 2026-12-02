@@ -1,0 +1,593 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Chery Connect",
+        "description": "Choose how to sign in to your Omoda/Jaecoo account. Use the phone option if your account is registered with a phone number instead of an email.",
+        "menu_options": {
+          "migrate_existing": "Move a vehicle from the old integration",
+          "login_email": "Sign in with email",
+          "login_phone": "Sign in with phone number (SMS)",
+          "login_password": "Sign in with password (no code)"
+        }
+      },
+      "login_email": {
+        "title": "Sign in with email",
+        "description": "Enter your Omoda/Jaecoo account email and vehicle PIN. An OTP code will be sent to your email; VIN and account ID are detected automatically.{reason}",
+        "data": {
+          "preset": "Brand / region preset",
+          "email": "Account email",
+          "pin": "Vehicle control PIN",
+          "language": "Language (OTP emails / SMS)",
+          "bff": "BFF endpoint (region)",
+          "tenant_code": "Tenant code (advanced)",
+          "country_id": "Country ID (advanced)",
+          "tsp_host": "TSP console host (region)",
+          "car_mqtt_host": "Vehicle MQTT broker host (region)",
+          "car_mqtt_port": "Vehicle MQTT broker port (region)",
+          "channel_id": "Channel ID (region)",
+          "certs_src": "Folder with mutual-TLS certs to import (optional)"
+        },
+        "data_description": {
+          "preset": "Omoda/Jaecoo (Europe) and Chery (Europe) fill in everything automatically. Choose Custom to set the BFF endpoint, tenant code, country/channel IDs, MQTT host and certs by hand for any other region or brand."
+        }
+      },
+      "login_phone": {
+        "title": "Sign in with phone (SMS)",
+        "description": "Enter the phone number registered on your Omoda/Jaecoo account, its country code (Italy = 39, without +) and the vehicle PIN. A verification code will be sent by SMS; VIN and account ID are detected automatically.{reason}",
+        "data": {
+          "preset": "Brand / region preset",
+          "phone": "Phone number (without country code)",
+          "area_code": "Country code in digits (e.g. 39)",
+          "pin": "Vehicle control PIN",
+          "language": "Language (OTP emails / SMS)",
+          "bff": "BFF endpoint (region)",
+          "tenant_code": "Tenant code (advanced)",
+          "country_id": "Country ID (advanced)",
+          "tsp_host": "TSP console host (region)",
+          "car_mqtt_host": "Vehicle MQTT broker host (region)",
+          "car_mqtt_port": "Vehicle MQTT broker port (region)",
+          "channel_id": "Channel ID (region)",
+          "certs_src": "Folder with mutual-TLS certs to import (optional)"
+        },
+        "data_description": {
+          "preset": "Omoda/Jaecoo (Europe) and Chery (Europe) fill in everything automatically. Choose Custom to set the BFF endpoint, tenant code, country/channel IDs, MQTT host and certs by hand for any other region or brand."
+        }
+      },
+      "otp": {
+        "title": "Verification code",
+        "description": "Enter the OTP code you received (by email or SMS).{reason}",
+        "data": {
+          "code": "OTP code"
+        }
+      },
+      "select_vehicle": {
+        "title": "Select vehicle",
+        "description": "Your account has more than one vehicle. Choose the VIN to add.",
+        "data": {
+          "vin": "Vehicle (VIN)"
+        }
+      },
+      "reconfigure": {
+        "title": "Change settings",
+        "description": "What do you want to correct? Each option only asks for what it changes: changing how you receive the code will not ask for your PIN.",
+        "menu_options": {
+          "reconfigure_pin": "Vehicle control PIN",
+          "reconfigure_email": "Receive the code by email",
+          "reconfigure_phone": "Receive the code by SMS"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Chery Connect",
+        "description": "The session has expired: until you re-authenticate, the integration cannot talk to the car and commands and sensors stay frozen.\n\n**No code has been sent automatically.** Choose “Send me a new code” to have a fresh one sent to {email}.{reason}",
+        "menu_options": {
+          "send_code": "Send me a new code",
+          "enter_code": "I already have a valid code",
+          "install_fallback": "Install the fallback TLS client (download, ~12 MB)"
+        }
+      },
+      "enter_code": {
+        "title": "Enter the verification code",
+        "description": "Enter the code just sent to {email}. Codes expire after a few minutes: if it is rejected you can go back and request a new one.{reason}",
+        "data": {
+          "code": "OTP code"
+        }
+      },
+      "reconfigure_pin": {
+        "title": "Vehicle control PIN",
+        "description": "Enter the 4-digit PIN used for remote commands. The PIN is not used to sign in, so no verification code is needed here. Fix it if commands come back as \"successful\" but the car does nothing.",
+        "data": {
+          "pin": "Vehicle control PIN"
+        }
+      },
+      "reconfigure_email": {
+        "title": "Receive the code by email",
+        "description": "The verification code will be sent to this address from now on. Use this if your account is registered with an email address, or to correct a typo.\n\nYour current session stays valid: only the next code changes route.",
+        "data": {
+          "email": "Account email"
+        }
+      },
+      "reconfigure_phone": {
+        "title": "Receive the code by SMS",
+        "description": "The verification code will be sent to this number from now on. Write the number without the country code, and the country code as digits only (Italy = 39, no +).\n\nYour current session stays valid: only the next code changes route. If the number is not the one registered with your Omoda/Jaecoo account the SMS will not arrive — you can switch back to email from this same menu.",
+        "data": {
+          "phone": "Phone number (without country code)",
+          "area_code": "Country code, digits only (Italy = 39)"
+        }
+      },
+      "login_password": {
+        "title": "Sign in with password",
+        "description": "Enter your account email, password and vehicle PIN — no OTP code needed. VIN and account ID are detected automatically. The password is used once to sign in and is never stored.{reason}",
+        "data": {
+          "preset": "Brand / region preset",
+          "email": "Account email",
+          "pin": "Vehicle control PIN",
+          "password": "Account password",
+          "language": "Language (OTP emails / SMS)",
+          "bff": "BFF endpoint (region)",
+          "tenant_code": "Tenant code (advanced)",
+          "country_id": "Country ID (advanced)",
+          "tsp_host": "TSP console host (region)",
+          "car_mqtt_host": "Vehicle MQTT broker host (region)",
+          "car_mqtt_port": "Vehicle MQTT broker port (region)",
+          "channel_id": "Channel ID (region)",
+          "certs_src": "Folder with mutual-TLS certs to import (optional)"
+        },
+        "data_description": {
+          "preset": "Omoda/Jaecoo (Europe) and Chery (Europe) fill in everything automatically. Choose Custom to set the BFF endpoint, tenant code, country/channel IDs, MQTT host and certs by hand for any other region or brand."
+        }
+      },
+      "reauth_password": {
+        "title": "Re-enter your password",
+        "description": "The session expired. Enter the account password for {email} to sign back in — no code needed.{reason}",
+        "data": {
+          "password": "Account password"
+        }
+      },
+      "migrate_existing": {
+        "title": "Which vehicle?",
+        "description": "More than one vehicle is still on an old integration. Pick the one to move now; the others can follow the same way.",
+        "data": {
+          "source": "Vehicle"
+        }
+      },
+      "migrate_confirm": {
+        "title": "Move {title} to Chery Connect",
+        "description": "**{title}** is configured in the old integration `{domain}`. Chery Connect takes it over:\n\n- the old integration is **disabled** for this vehicle, so the two never talk to the car at the same time;\n- your login is reused: **no new code** by e-mail or text message;\n- entities, their **history** and the device move across. On the `omoda9` integration their names do not change; from `omoda_jaecoo` they are renamed to English (`sensor.battery` becomes `sensor.chery_connect_battery`).\n\nWhat needs your hand afterwards: automations that call `{domain}` services (they become `chery_connect` services) and the bundled blueprints. Nothing is deleted: the old integration stays on disk, disabled, until you remove it."
+      }
+    },
+    "error": {
+      "otp_send_failed": "Could not send the code. Check the email/phone and PIN and try again.",
+      "otp_invalid": "Invalid or expired OTP code.",
+      "no_vehicle": "Signed in, but this account has no vehicles. If your car is registered under a different login (e.g. your email address), sign in with that one instead.",
+      "pin_required": "Enter the vehicle control PIN.",
+      "otp_required": "Enter the code you received.",
+      "phone_invalid": "That phone number does not look right. Enter the digits of the number only, without the country code and without spaces; in the other field put only the digits of the country code (Italy = 39).",
+      "email_invalid": "That email address does not look right.",
+      "password_invalid": "Wrong username or password.",
+      "password_required": "Enter your account password."
+    },
+    "abort": {
+      "already_configured": "This vehicle (VIN) is already configured.",
+      "token_move_failed": "Could not store the authentication token. Check Home Assistant's config folder permissions and try again.",
+      "reconfigure_no_entry": "Integration not found — reload Home Assistant and try again.",
+      "reconfigure_successful": "PIN updated. The integration was reloaded.",
+      "reauth_no_entry": "Integration not found — reload Home Assistant and try again.",
+      "reauth_successful": "Re-authentication successful. The integration was reloaded.",
+      "migration_source_gone": "The vehicle to move is no longer configured in the old integration, or it has already been moved."
+    },
+    "flow_title": "{name}"
+  },
+  "issues": {
+    "pin_wrong": {
+      "title": "Omoda 9: wrong command PIN",
+      "fix_flow": {
+        "step": {
+          "pin": {
+            "title": "Fix the vehicle control PIN",
+            "description": "Remote commands are being rejected because the 4-digit control PIN is wrong (the sensors keep working — this is not a login problem). Enter the correct PIN. Do not keep retrying with a wrong PIN, to avoid locking the Chery account.",
+            "data": {
+              "pin": "Vehicle control PIN"
+            }
+          }
+        },
+        "error": {
+          "pin_required": "Enter the vehicle control PIN."
+        },
+        "abort": {
+          "entry_not_found": "Integration not found — reload Home Assistant and try again."
+        }
+      }
+    },
+    "entity_ids_renamed": {
+      "title": "Omoda 9: {count} entities were renamed",
+      "description": "The entity ids of this integration moved from Italian to English: `sensor.omoda9_batteria` is now `sensor.chery_connect_battery`, and {count} entities on this vehicle were renamed.\n\n**Your history came with them.** Graphs, long-term statistics and the energy dashboard followed the rename automatically. There is nothing to reinstall and nothing to log in to again.\n\n**What did not follow: names you typed yourself.** Automations, scripts, template sensors and dashboard cards that refer to an entity by name still point at the old one. Home Assistant shows those as unknown entities.\n\nWhere to look: Settings, Automations and scenes, then any automation flagged with an unknown entity. The full old-to-new list is here: {url}\n\nDismiss this notice once you have been through them."
+    },
+    "remove_old_integration": {
+      "title": "Chery Connect: remove the old integration `{domain}`",
+      "description": "This vehicle now runs on Chery Connect: {moved} entities moved with their history, {not_moved} could not be moved (the log names each one and why).\n\nThe old integration `{domain}` is disabled but still installed. To finish:\n\n1. Settings, Devices and services, `{domain}`: delete its entry.\n2. In HACS, remove the old repository if it is listed, then delete the folder `custom_components/{domain}` if it is still there.\n3. Restart Home Assistant.\n\nDismiss this notice when done."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Omoda 9 — automatic updates",
+        "description": "How often to wake the car and refresh telemetry + GPS position. 0 = disabled. The charging interval is used while the car is plugged in (telemetry refreshes more often to follow the charge).",
+        "data": {
+          "poll_normal_min": "Update interval when parked (minutes, 0 = off)",
+          "poll_charging_min": "Update interval while plugged in (minutes, 0 = off)",
+          "vehicle_name": "Vehicle name (leave empty to use the name detected from the car)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "at_home": {
+        "name": "Дома"
+      },
+      "high_voltage_active": {
+        "name": "Высокое напряжение активно"
+      },
+      "car_awake": {
+        "name": "Автомобиль не спит"
+      },
+      "low_fuel_warning": {
+        "name": "Низкий уровень топлива"
+      },
+      "tire_warning_front_right": {
+        "name": "Давление в шине: передняя правая"
+      },
+      "tire_warning_front_left": {
+        "name": "Давление в шине: передняя левая"
+      },
+      "tire_warning_rear_right": {
+        "name": "Давление в шине: задняя правая"
+      },
+      "tire_warning_rear_left": {
+        "name": "Давление в шине: задняя левая"
+      },
+      "charge_needed_warning": {
+        "name": "Требуется зарядка"
+      },
+      "low_battery": {
+        "name": "Низкий заряд АКБ 12В"
+      },
+      "hood": {
+        "name": "Капот"
+      },
+      "connection": {
+        "name": "Связь MQTT"
+      },
+      "front_right_window": {
+        "name": "Окно переднее правое"
+      },
+      "front_left_window": {
+        "name": "Окно переднее левое"
+      },
+      "rear_right_window": {
+        "name": "Окно заднее правое"
+      },
+      "rear_left_window": {
+        "name": "Окно заднее левое"
+      },
+      "engine": {
+        "name": "Двигатель"
+      },
+      "front_right_door": {
+        "name": "Дверь передняя правая"
+      },
+      "front_left_door": {
+        "name": "Дверь передняя левая"
+      },
+      "rear_right_door": {
+        "name": "Дверь задняя правая"
+      },
+      "rear_left_door": {
+        "name": "Дверь задняя левая"
+      },
+      "tailgate_moving": {
+        "name": "Привод багажника"
+      },
+      "air_purification": {
+        "name": "Очистка воздуха"
+      },
+      "windshield_heating": {
+        "name": "Обогрев лобового стекла"
+      },
+      "session": {
+        "name": "Сессия"
+      },
+      "charging_cable": {
+        "name": "Зарядный кабель"
+      },
+      "sunroof_blind": {
+        "name": "Шторка люка"
+      }
+    },
+    "button": {
+      "refresh_location": {
+        "name": "Обновить координаты"
+      },
+      "refresh_full_status": {
+        "name": "Обновить все статусы"
+      },
+      "alarm_off": {
+        "name": "Снять с охраны"
+      },
+      "alarm_on": {
+        "name": "Поставить на охрану"
+      },
+      "cool_everything_off": {
+        "name": "Выключить охлаждение"
+      },
+      "cool_everything": {
+        "name": "Охладить салон"
+      },
+      "heat_everything_off": {
+        "name": "Выключить прогрев"
+      },
+      "heat_everything": {
+        "name": "Прогреть всё (автозапуск + обогревы)"
+      },
+      "confirm_otp": {
+        "name": "Подтвердить код"
+      },
+      "vent_windows": {
+        "name": "Проветривание: окна"
+      },
+      "vent_sunroof": {
+        "name": "Проветривание: люк"
+      },
+      "locate_car_gps": {
+        "name": "Найти авто (GPS)"
+      },
+      "request_otp_code": {
+        "name": "Запросить код"
+      },
+      "wake_car": {
+        "name": "Разбудить автомобиль"
+      },
+      "find_car_flash_lights": {
+        "name": "Найти авто (моргнуть фарами)"
+      }
+    },
+    "climate": {
+      "climate": {
+        "name": "Климат-контроль (Автозапуск)"
+      }
+    },
+    "cover": {
+      "trunk": {
+        "name": "Багажник"
+      },
+      "windows": {
+        "name": "Окна"
+      },
+      "sunroof": {
+        "name": "Люк"
+      }
+    },
+    "device_tracker": {
+      "location": {
+        "name": "Местоположение"
+      }
+    },
+    "lock": {
+      "lock": {
+        "name": "Центральный замок"
+      }
+    },
+    "number": {
+      "climate_duration": {
+        "name": "Время работы климата"
+      },
+      "charge_duration": {
+        "name": "Время зарядки"
+      }
+    },
+    "sensor": {
+      "fuel_range": {
+        "name": "Запас хода на топливе"
+      },
+      "petrol_range_miles": {
+        "name": "Запас хода (мили)"
+      },
+      "electric_range": {
+        "name": "Запас хода на электротяге"
+      },
+      "total_range": {
+        "name": "Общий запас хода"
+      },
+      "battery": {
+        "name": "Заряд батареи"
+      },
+      "fuel_remaining": {
+        "name": "Остаток топлива"
+      },
+      "hybrid_mileage": {
+        "name": "Hybrid mileage"
+      },
+      "electric_mileage": {
+        "name": "Electric mileage"
+      },
+      "average_fuel_consumption": {
+        "name": "Средний расход топлива"
+      },
+      "average_energy_consumption": {
+        "name": "Средний расход энергии"
+      },
+      "hv_battery_current": {
+        "name": "HV battery current"
+      },
+      "car_data_updated": {
+        "name": "Данные обновлены"
+      },
+      "home_charging_energy": {
+        "name": "Home charging energy"
+      },
+      "away_charging_energy": {
+        "name": "Away charging energy"
+      },
+      "command_result": {
+        "name": "Результат команды"
+      },
+      "location_probe_result": {
+        "name": "Результат опроса GPS"
+      },
+      "wake_up_result": {
+        "name": "Результат пробуждения"
+      },
+      "odometer": {
+        "name": "Пробег"
+      },
+      "scheduled_departure": {
+        "name": "Scheduled departure"
+      },
+      "fast_charging_port": {
+        "name": "Fast charging port"
+      },
+      "tire_pressure_front_right": {
+        "name": "Давление в шине (перед. правая)"
+      },
+      "tire_pressure_front_left": {
+        "name": "Давление в шине (перед. левая)"
+      },
+      "tire_pressure_rear_right": {
+        "name": "Давление в шине (задн. правая)"
+      },
+      "tire_pressure_rear_left": {
+        "name": "Давление в шине (задн. левая)"
+      },
+      "scheduled_charging_status": {
+        "name": "Scheduled charging status"
+      },
+      "rear_center_seat_heating": {
+        "name": "Подогрев заднего центр. сиденья"
+      },
+      "charging_status": {
+        "name": "Charging status"
+      },
+      "session_status": {
+        "name": "Статус сессии"
+      },
+      "tire_temperature_front_right": {
+        "name": "Температура шины (перед. правая)"
+      },
+      "tire_temperature_front_left": {
+        "name": "Температура шины (перед. левая)"
+      },
+      "tire_temperature_rear_right": {
+        "name": "Температура шины (задн. правая)"
+      },
+      "tire_temperature_rear_left": {
+        "name": "Температура шины (задн. левая)"
+      },
+      "set_temperature_right": {
+        "name": "Температура климата (справа)"
+      },
+      "set_temperature_left": {
+        "name": "Температура климата (слева)"
+      },
+      "remaining_charge_time": {
+        "name": "Remaining charge time"
+      },
+      "hv_battery_voltage": {
+        "name": "HV battery voltage"
+      },
+      "sunroof_movement_state": {
+        "name": "Sunroof movement state"
+      },
+      "last_position": {
+        "name": "Последняя геопозиция"
+      },
+      "last_wake_up": {
+        "name": "Последнее пробуждение"
+      },
+      "last_seen": {
+        "name": "Последний раз на связи"
+      },
+      "speed": {
+        "name": "Скорость"
+      },
+      "rear_center_seat_ventilation": {
+        "name": "Вентиляция заднего центр. сиденья"
+      },
+      "charging_power": {
+        "name": "Charging power"
+      },
+      "wltp_range": {
+        "name": "WLTP range"
+      },
+      "electric_efficiency_mi_kwh": {
+        "name": "Electric efficiency (mi/kWh)"
+      }
+    },
+    "switch": {
+      "automatic_updates": {
+        "name": "Автообновление статусов"
+      },
+      "alarm": {
+        "name": "Сигнализация"
+      },
+      "windshield_defog": {
+        "name": "Windshield defog"
+      },
+      "cool_everything": {
+        "name": "Охладить салон"
+      },
+      "charging": {
+        "name": "Charging"
+      },
+      "scheduled_charging": {
+        "name": "Scheduled charging"
+      },
+      "heat_everything": {
+        "name": "Прогреть всё (автозапуск + обогревы)"
+      },
+      "rear_window_heating": {
+        "name": "Обогрев заднего стекла"
+      },
+      "driver_seat_heating": {
+        "name": "Подогрев сиденья водителя"
+      },
+      "passenger_seat_heating": {
+        "name": "Подогрев сиденья пассажира"
+      },
+      "rear_right_seat_heating": {
+        "name": "Подогрев заднего правого сиденья"
+      },
+      "rear_left_seat_heating": {
+        "name": "Подогрев заднего левого сиденья"
+      },
+      "steering_wheel_heating": {
+        "name": "Обогрев руля"
+      },
+      "windshield_defrost": {
+        "name": "Обдув лобового стекла"
+      },
+      "driver_seat_ventilation": {
+        "name": "Вентиляция сиденья водителя"
+      },
+      "passenger_seat_ventilation": {
+        "name": "Вентиляция сиденья пассажира"
+      },
+      "rear_right_seat_ventilation": {
+        "name": "Вентиляция заднего правого сиденья"
+      },
+      "rear_left_seat_ventilation": {
+        "name": "Вентиляция заднего левого сиденья"
+      }
+    },
+    "text": {
+      "otp_code": {
+        "name": "Код подтверждения"
+      }
+    },
+    "time": {
+      "charge_start_time": {
+        "name": "Время начала зарядки"
+      }
+    }
+  }
+}

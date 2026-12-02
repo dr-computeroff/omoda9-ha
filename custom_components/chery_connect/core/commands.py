@@ -258,7 +258,7 @@ CMD_MAP = {k: v for k, v in COMMANDS}
 CODE_MEANING = codes.CODE_MEANING
 
 # Esito comando: il backend risponde SEMPRE HTTP 200, l'esito vero è nel `code` del body.
-# `SUCCESS_CODES` = comando accettato dal backend (poi l'auto conferma via MQTT 110x);
+# `SUCCESS_CODES` = команда принята dal backend (poi l'auto conferma via MQTT 110x);
 # `FAILURE_CODES` = comando NON eseguito (auto occupata/a riposo, permesso negato, taskId
 # o token non validi). Distinguere i due è ciò che permette alle entità ottimistiche di
 # NON mostrare un finto "successo" quando l'auto ha rifiutato (vedi Omoda9OptimisticMixin).
@@ -525,7 +525,7 @@ def get_taskid(ctx, tuid, emit=lambda m: None, force_mint=False):
         if ctx.stato.taskid and (time.time() - ctx.stato.taskid_ts) < ctx.taskid_ttl:
             return ctx.stato.taskid, "cache"
     if ctx.mint_taskid:
-        emit("conio taskId (checkPassword)…")
+        emit("проверка PIN (checkPassword)…")
         try:
             tid = _mint_taskid(ctx, tuid)
         except CommandError as e:

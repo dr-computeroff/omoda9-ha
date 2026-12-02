@@ -80,7 +80,7 @@ def check(ctx):
                 f"errore rete: {type(e).__name__}" + (f" - {testo[:160]}" if testo else ""),
                 STATUS_NET_ERROR)
     if ut:
-        return True, "Sessione attiva ✅", STATUS_OK
+        return True, "Сессия активна ✅", STATUS_OK
     # Il login è fallito. Ma se è fallito perché il RINNOVO non è nemmeno partito (rete
     # giù, timeout, DNS), la sessione può benissimo essere ancora viva di là: dichiararla
     # scaduta farebbe comparire la card «Riautentica» e brucerebbe un OTP per niente.

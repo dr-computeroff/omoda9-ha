@@ -395,7 +395,7 @@ def _do_wake_inner(ctx, publish, is_awake, send_sms):
         return {"ok": True, "online": True, "reason": "already_awake"}
 
     # 1) login BFF → userToken
-    publish("🔑 Accesso in corso…")
+    publish("🔑 Авторизация…")
     ut, tu = _bff_login(ctx)
     if not ut:
         publish("🔑 Sessione scaduta (token vecchio o app ufficiale aperta): rifai il login OTP")
@@ -408,7 +408,7 @@ def _do_wake_inner(ctx, publish, is_awake, send_sms):
         code = _code_of(j)
         _save_last_sms(ctx, time.time())     # registra SUBITO per il cooldown, anche se in errore
         if str(code) in ("000000", "A00079"):
-            publish("✅ Sveglia inviata — attendo che l'auto si connetta…")
+            publish("✅ Сигнал пробуждения отправлен — ждём ответа авто…")
         elif str(code) == "A07312":
             publish("🚫 Rate-limit sveglia (A07312): l'auto rifiuta altre sveglie ora. Riprova più tardi")
             return {"ok": False, "online": False, "code": code, "reason": "rate_limit"}
@@ -420,13 +420,13 @@ def _do_wake_inner(ctx, publish, is_awake, send_sms):
     # 3) poll realtime/location + ascolto MQTT, per ~POLL_N*POLL_EVERY secondi
     for i in range(POLL_N):
         if is_awake and is_awake():
-            publish("🟢 Auto ONLINE — sta inviando dati in tempo reale")
+            publish("🟢 Авто ОНЛАЙН — передаёт данные в реальном времени")
             return {"ok": True, "online": True, "code": code, "via": "mqtt"}
         sc1, j1 = _signed_post(ctx, ut, "/asr/manager/realtime", {"vin": ctx.vin})
         sc2, j2 = _signed_post(ctx, ut, "/asc/vehicleControl/queryVehicleLocation",
                                {"vin": ctx.vin})
         if _has_live_data(j1) or _has_live_data(j2):
-            publish("🟢 Auto ONLINE — dati realtime ricevuti")
+            publish("🟢 Авто ОНЛАЙН — данные получены")
             return {"ok": True, "online": True, "code": code, "via": "rest",
                     "data": _payload(j1) or _payload(j2)}
         secs_left = (POLL_N - i - 1) * POLL_EVERY
