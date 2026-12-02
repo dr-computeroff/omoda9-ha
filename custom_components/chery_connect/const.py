@@ -271,8 +271,8 @@ PRESETS = {
         CONF_COUNTRY_ID: "2",
     },
     PRESET_OMODA_JAECOO_RU: {
-        CONF_BFF: "https://omoda.dev",
-        CONF_TSP_HOST: "https://chery.ru",
+        CONF_BFF: "https://prod-api.omoda.dev",
+        CONF_TSP_HOST: "https://tspconsole.chery.ru",
         CONF_CAR_MQTT_HOST: "tspemqx-app.chery.ru",
         CONF_CAR_MQTT_PORT: 8083,
         CONF_TENANT_CODE: "",
