@@ -1,3 +1,41 @@
+# Chery Connect — Россия (Omoda / Jaecoo)
+
+Форк интеграции `chery_connect` (`omoda9-ha`), адаптированный для российского контура **Omoda / Jaecoo** (`prod-api.omoda.dev`, `tspconsole.chery.ru`, `tspemqx-app.chery.ru`).
+
+## Быстрая установка и настройка (Россия)
+
+### 1. Установка компонента в Home Assistant
+Скопируйте папку `custom_components/chery_connect` в `/config/custom_components/chery_connect` (в SSH-аддоне это `/homeassistant/custom_components/chery_connect`) и перезагрузите Home Assistant.
+
+### 2. Получение первичного OAuth2-токена
+В российском контуре вход в аккаунт работает через Ory Hydra (`prod-idp.omoda.dev`) по протоколу OAuth2 PKCE:
+1. Запустите на компьютере скрипт из этого репозитория:
+   ```bash
+   python3 tools/get_ru_token.py
+   ```
+2. В открывшемся окне браузера войдите по номеру телефона и коду из SMS.
+3. После входа браузер попытается перейти на `https://omoda.dev...` (появится ошибка открытия страницы — это нормально, так как это мобильный Deep Link). Скопируйте **всю строку адреса из браузера** и вставьте её в терминал.
+4. Скрипт сохранит файл `chery_connect_pending_token.json` на Рабочий стол. Скопируйте его в папку конфигурации Home Assistant:
+   `/config/chery_connect_pending_token.json`
+
+### 3. Добавление автомобиля в Home Assistant
+1. Перейдите в **Настройки → Устройства и службы → Добавить интеграцию → Chery Connect**.
+2. Выберите метод входа **Sign in with phone number (SMS)**.
+3. Заполните форму:
+   * **Phone number:** номер телефона без `+7` (например, `9161234567`)
+   * **Country code:** `7`
+   * **Vehicle control PIN:** 4-значный PIN-код от телематики
+   * **Brand / region preset:** выберите **Omoda / Jaecoo — Russia**
+4. Нажмите **Подтвердить**, а на следующем экране ввода кода подтверждения впишите любые 4 цифры (например, `0000`) и нажмите **Подтвердить**.
+5. Интеграция автоматически подхватит `chery_connect_pending_token.json`, получит VIN автомобиля, развернёт российские mutual-TLS сертификаты и переименует токен в `chery_connect_<VIN>_token.json`. Далее обновление токенов (`refresh_token`) происходит автоматически.
+
+### Примечания по телеметрии (JAECOO 7)
+* **Автозапуск двигателя** выполняется через объект **Климат-контроль** (`climate.chery_connect_climate`) или кнопку **Прогреть всё** (`button.chery_connect_heat_everything`).
+* **Координаты на карте** обновляются по MQTT после нажатия кнопки **Найти авто (GPS)** (`button.chery_connect_locate_car_gps`).
+* **Напряжение АКБ 12В и температура салона:** штатный блок T-Box не передаёт числовой вольтаж АКБ и реальную температуру воздуха в салоне (доступны целевая температура климата, температура в шинах и бинарный датчик низкого заряда АКБ `binary_sensor.chery_connect_low_battery`).
+
+---
+
 <!-- logo:inizio -->
 <p align="center">
   <picture>
