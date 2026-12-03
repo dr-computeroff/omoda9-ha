@@ -178,14 +178,14 @@ CMD_CONFIRM_META = ("result", "resultTime", "seq", "reason", "hasAsy")
 # I modelId fuori tabella si riportano grezzi (`modulo <id>`): meglio un id che una bugia.
 REASON_MODULI = {
     "0": "clima",
-    "4": "подогрев сиденья водителя",   # isolato dal comando singolo (2026-08-01)
-    "5": "подогрев сиденья",
-    "6": "подогрев сиденья",
-    "8": "подогрев сиденья",
-    "9": "вентиляция сиденья водителя",    # isolato dal comando singolo (2026-08-01)
-    "10": "вентиляция сиденья",
-    "11": "вентиляция сиденья",
-    "13": "вентиляция сиденья",
+    "4": "sedile guida riscaldato",   # isolato dal comando singolo (2026-08-01)
+    "5": "sedile riscaldato",
+    "6": "sedile riscaldato",
+    "8": "sedile riscaldato",
+    "9": "sedile guida ventilato",    # isolato dal comando singolo (2026-08-01)
+    "10": "sedile ventilato",
+    "11": "sedile ventilato",
+    "13": "sedile ventilato",
 }
 
 # [MED] Campi "geo" ammessi in self.position (push 1301 / sonda realtime). Si tiene
