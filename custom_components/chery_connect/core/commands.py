@@ -884,12 +884,7 @@ def send(ctx, cmd_key, emit=lambda m: None, params=None, avvisa=None):
                     _setpoint_da_posizione(body, ctx.caps)
                 _limita_temperatura(body, ctx.caps)
                 _adatta_durata(endpoint, body, ctx.caps)
-                if "omoda.dev" in (ctx.bff or "") and "times" in body:
-                    try:
-                        if int(float(str(body["times"]))) > 10:
-                            body["times"] = "10"
-                    except Exception:
-                        body["times"] = "10"
+
 
             # Quello che NON sappiamo, detto solo al log. `times` somiglia alla voce 2044, ma
             # somigliare non è mappare: il corpo non si tocca (vedi `permessi.SOSPETTI_NON_MAPPATI`).
@@ -906,6 +901,13 @@ def send(ctx, cmd_key, emit=lambda m: None, params=None, avvisa=None):
         avviso_ciclo = permessi.ciclo_non_autorizzato(endpoint, body, ctx.permessi or {})
         if avviso_ciclo:
             avvisa(f"{c['name']}: {avviso_ciclo}")
+
+        if "omoda.dev" in (ctx.bff or "") and "times" in body:
+            try:
+                if int(float(str(body["times"]))) > 10:
+                    body["times"] = "10"
+            except Exception:
+                body["times"] = "10"
 
         url = ctx.tsp_host + (c.get("path") or ("/asc/vehicleControl/" + endpoint))
 
