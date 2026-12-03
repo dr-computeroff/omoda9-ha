@@ -423,7 +423,7 @@ def _checkpassword(ctx, tuid, tentativo):
         requests.patch(ctx.bff + "/telematics/v1/chery/vehicle/primary",
                        json={"vin": ctx.vin}, headers=auth_h, timeout=20)
         r_cp = requests.post(ctx.bff + "/telematics/v1/chery/vehicle/check-password",
-                             json={"vin": ctx.vin, "password": hashlib.md5(str(ctx.pin).encode()).hexdigest(), "scene": 0, "type": 0},
+                             json={"vin": ctx.vin, "password": str(ctx.pin), "scene": 0, "type": 0},
                              headers=auth_h, timeout=25)
         j = r_cp.json() if r_cp.headers.get("content-type", "").startswith("application/json") else {}
         data = (j.get("body") or j.get("data") or {}) if isinstance(j, dict) else {}
