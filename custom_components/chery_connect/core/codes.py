@@ -36,6 +36,7 @@ CODE_MEANING = {
                "not authorised on this vehicle (this is not your PIN)"),
     "A00089": "taskId non valido ❌ (serve un taskId benedetto da checkPassword)",
     "A00546": "taskId non valido ❌ (scene errato in checkPassword)",
+    "A00613": "taskId устарел (перевыпуск)",
     "A00567": "parametri checkPassword incompleti ❌",
     "A00000": "token scaduto/non valido ❌ (rifai il login OTP)",
     "A07312": "rate-limit sveglia 🚫 (l'auto rifiuta altre sveglie ora, riprova più tardi)",

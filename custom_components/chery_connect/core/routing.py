@@ -122,6 +122,7 @@ _TABELLA: dict[str, Classificazione] = {
     "A00089": _voce(esito="ko", riconia_taskid=True),
     "A00546": _voce(esito="ko", riconia_taskid=True),
     "A00567": _voce(esito="ko", riconia_taskid=True),
+    "A00613": _voce(esito="ko", riconia_taskid=True),
 
     # — sessione morta: l'unico rimedio è un OTP nuovo (il PIN è irrilevante) —
     "A00000": _voce(esito="ko", reason=REASON_REAUTH),
