@@ -339,7 +339,7 @@ def porta_chiusa(endpoint: str, perms: dict) -> bool:
 # ⚠️ Il testo deve reggere ACCANTO all'elenco dei campi potati, non al posto suo. La coda
 # «non c'è nulla da adattare» era nata quando i due avvisi erano alternativi (`elif`): tolto
 # l'`elif`, sul veicolo dell'issue #1 «Raffredda tutto» produce le due righe in fila —
-#   «salto aria sedile guida, …» seguito da «non c'è nulla da adattare» —
+#   «salto aria сиденье водителя, …» seguito da «non c'è nulla da adattare» —
 # e la seconda nega la prima, oltre a essere falsa: quattro campi li abbiamo appena adattati.
 # Dire invece che nessun adattamento basta è vero in entrambi i casi, con o senza potatura.
 MSG_CATEGORIA_NEGATA = ("il costruttore non autorizza affatto questa funzione su questa auto: "

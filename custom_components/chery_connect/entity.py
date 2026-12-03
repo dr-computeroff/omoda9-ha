@@ -183,7 +183,7 @@ class Omoda9OptimisticMixin:
     aggiornamento che facesse avanzare `last_seen`, cioè a QUALUNQUE messaggio dell'auto.
     Ma molti messaggi non portano un solo campo di stato: le conferme dei comandi sedile
     (`110F`) e i push di posizione (`1301`) contengono soltanto `result`/`seq`/`hasAsy`,
-    che sono meta e vengono scartati. Effetto misurato: si accendeva il sedile ventilato,
+    che sono meta e vengono scartati. Effetto misurato: si accendeva il вентиляция сиденья,
     ~10 secondi dopo arrivava la conferma del comando stesso — vuota di stato — e
     l'interruttore tornava OFF, perché `fields` conserva ancora il valore PRECEDENTE al
     comando. L'entità mostrava il contrario di ciò che aveva appena fatto, e se l'auto si

@@ -25,14 +25,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEnt
         if key in COMMANDS_AS_RICH_ENTITY:
             continue
         ents.append(Omoda9CommandButton(coord, key, spec))
-    ents.append(Omoda9ActionButton(coord, "Omoda9 Sveglia auto", "wake", coord.async_wake))
+    ents.append(Omoda9ActionButton(coord, "Omoda9 Разбудить авто", "wake", coord.async_wake))
     ents.append(Omoda9ActionButton(coord, "Omoda9 Aggiorna posizione", "refresh_pos", coord.async_probe))
     # Aggiorna stato completo: forza odometro/batteria/tensione REALI accendendo brevemente il
     # clima (unico modo per accendere l'alta tensione, da cui dipendono i dati freschi).
-    ents.append(Omoda9ActionButton(coord, "Omoda9 Aggiorna stato completo", "refresh_full",
+    ents.append(Omoda9ActionButton(coord, "Omoda9 Обновить все статусы", "refresh_full",
                                     coord.async_refresh_full_status))
     # recupero sessione: azioni "di servizio" → categoria diagnostica (fuori dai controlli)
-    ents.append(Omoda9ActionButton(coord, "Omoda9 Richiedi codice OTP", "otp_request",
+    ents.append(Omoda9ActionButton(coord, "Omoda9 Запросить код", "otp_request",
                                     coord.async_request_otp, category=EntityCategory.DIAGNOSTIC))
     ents.append(Omoda9ActionButton(coord, "Omoda9 Conferma OTP", "otp_confirm",
                                     coord.async_confirm_otp, category=EntityCategory.DIAGNOSTIC))

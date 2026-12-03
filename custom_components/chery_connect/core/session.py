@@ -260,7 +260,7 @@ def confirm_otp(ctx, code, emit=lambda m: None):
     """Conia il token col codice OTP. Ritorna (ok, dettaglio)."""
     code = (code or "").strip()
     if not code:
-        return False, "nessun codice inserito"
+        return False, "нет кода inserito"
     src_dir, timeout = ctx.src_dir, _timeout()
     emit("conio il token col codice…")
     try:

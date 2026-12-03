@@ -109,7 +109,7 @@ def probe_once(ctx, publish, force=False, on_data=None):
         publish("🛰️ Опрос позиции: авто на связи, читаем данные…")
         ut, tu = W._bff_login(ctx)
         if not ut:
-            publish("🔑 Sonda: sessione scaduta (rifai login OTP). Riprovo al prossimo risveglio")
+            publish("🔑 Sonda: сессия истекла (rifai login OTP). Riprovo al prossimo risveglio")
             _log({"event": "probe", "ok": False, "reason": "no_usertoken"})
             return {"ok": False, "reason": "no_usertoken"}
 

@@ -63,10 +63,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEnt
         coord, "Omoda9 Riscaldamento volante", "steerWheelHeating", "steerWheelHeating",
         "volante_caldo", "volante_caldo_off", "mdi:steering")
     sedile_caldo = Omoda9ComfortSwitch(
-        coord, "Omoda9 Riscaldamento sedile guida", "dSeatHeatingState", "dSeatHeatingState",
+        coord, "Omoda9 Riscaldamento сиденье водителя", "dSeatHeatingState", "dSeatHeatingState",
         "sedile_guida_caldo", "sedile_guida_caldo_off", "mdi:car-seat-heater")
     sedile_aria = Omoda9ComfortSwitch(
-        coord, "Omoda9 Ventilazione sedile guida", "dSeatVentilateState", "dSeatVentilateState",
+        coord, "Omoda9 Ventilazione сиденье водителя", "dSeatVentilateState", "dSeatVentilateState",
         "sedile_guida_aria", "sedile_guida_aria_off", "mdi:car-seat-cooler")
     # sedili passeggero e posteriori SX/DX: stesso modello del guida (telemetria *State*
     # ↔ comando seatControl). Posteriore centrale escluso (nessun comando dedicato).

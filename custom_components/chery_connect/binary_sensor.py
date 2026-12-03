@@ -191,7 +191,7 @@ class Omoda9Awake(Omoda9Entity, BinarySensorEntity):
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, coord) -> None:
-        super().__init__(coord, "Omoda9 Auto sveglia", "awake",
+        super().__init__(coord, "Omoda9 Автомобиль не спит", "awake",
                          entity_id_format=ENTITY_ID_FORMAT)
 
     @property
@@ -207,7 +207,7 @@ class Omoda9Session(_Omoda9RestoreBinary):
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, coord) -> None:
-        super().__init__(coord, "Omoda9 Sessione", "session")
+        super().__init__(coord, "Omoda9 Сессия", "session")
 
     def _live_is_on(self) -> bool | None:
         return self.coordinator.data.get("session_ok")

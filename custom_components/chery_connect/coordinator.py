@@ -118,9 +118,9 @@ SENSORS = [
     {"key": "fWinHeatingState","name": "Riscaldamento parabrezza", "comp": "binary_sensor", "dclass": "running", "kind": "onoff", "diag": True},
     {"key": "rWinHeatingState","name": "Riscaldamento lunotto",    "comp": "binary_sensor", "dclass": "running", "kind": "onoff"},
     {"key": "steerWheelHeating","name": "Riscaldamento volante",   "comp": "binary_sensor", "dclass": "running", "kind": "onoff"},
-    {"key": "dSeatHeatingState","name": "Riscaldamento sedile guida",     "comp": "binary_sensor", "dclass": "running", "kind": "onoff"},
+    {"key": "dSeatHeatingState","name": "Riscaldamento сиденье водителя",     "comp": "binary_sensor", "dclass": "running", "kind": "onoff"},
     {"key": "pSeatHeatingState","name": "Riscaldamento sedile passeggero","comp": "binary_sensor", "dclass": "running", "kind": "onoff"},
-    {"key": "dSeatVentilateState","name": "Ventilazione sedile guida",      "comp": "binary_sensor", "dclass": "running", "kind": "onoff"},
+    {"key": "dSeatVentilateState","name": "Ventilazione сиденье водителя",      "comp": "binary_sensor", "dclass": "running", "kind": "onoff"},
     {"key": "pSeatVentilateState","name": "Ventilazione sedile passeggero", "comp": "binary_sensor", "dclass": "running", "kind": "onoff"},
     {"key": "lSeatHeatingState2","name": "Riscaldamento sedile post. SX",      "comp": "sensor", "dclass": None, "kind": "level", "icon": "mdi:car-seat-heater"},
     {"key": "rSeatHeatingState2","name": "Riscaldamento sedile post. DX",      "comp": "sensor", "dclass": None, "kind": "level", "icon": "mdi:car-seat-heater"},
@@ -167,7 +167,7 @@ CMD_CONFIRM_META = ("result", "resultTime", "seq", "reason", "hasAsy")
 #
 # Aggiornamento 2026-08-01: due voci sono state DISTINTE isolando il comando singolo, cosa
 # che le macro non permettevano (lì i quattro sedili falliscono sempre insieme). Inviando il
-# solo riscaldamento del sedile guida la risposta è stata esattamente `[0:9, 4:1]`, e col
+# solo riscaldamento del сиденье водителя la risposta è stata esattamente `[0:9, 4:1]`, e col
 # solo ventilato `[0:9, 9:1]`: nessun altro modulo. Quindi 4 e 9 sono il sedile GUIDA, e per
 # esclusione gli altri tre di ciascun gruppo sono gli altri tre sedili (l'auto ne ha quattro
 # riscaldati e quattro ventilati) — questi ultimi restano senza posto assegnato, perché
@@ -178,14 +178,14 @@ CMD_CONFIRM_META = ("result", "resultTime", "seq", "reason", "hasAsy")
 # I modelId fuori tabella si riportano grezzi (`modulo <id>`): meglio un id che una bugia.
 REASON_MODULI = {
     "0": "clima",
-    "4": "sedile guida riscaldato",   # isolato dal comando singolo (2026-08-01)
-    "5": "sedile riscaldato",
-    "6": "sedile riscaldato",
-    "8": "sedile riscaldato",
-    "9": "sedile guida ventilato",    # isolato dal comando singolo (2026-08-01)
-    "10": "sedile ventilato",
-    "11": "sedile ventilato",
-    "13": "sedile ventilato",
+    "4": "подогрев сиденья водителя",   # isolato dal comando singolo (2026-08-01)
+    "5": "подогрев сиденья",
+    "6": "подогрев сиденья",
+    "8": "подогрев сиденья",
+    "9": "вентиляция сиденья водителя",    # isolato dal comando singolo (2026-08-01)
+    "10": "вентиляция сиденья",
+    "11": "вентиляция сиденья",
+    "13": "вентиляция сиденья",
 }
 
 # [MED] Campi "geo" ammessi in self.position (push 1301 / sonda realtime). Si tiene
@@ -990,7 +990,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
         """`reason` grezzo → elenco leggibile di moduli, con i codici in coda.
 
         Da `[{'code':'11','modelId':'0'},{'code':'1','modelId':'9'}, …]` ricava
-        «clima, 4× sedile ventilato (codici 0:11, 9:1, …)». I moduli si contano invece di
+        «clima, 4× вентиляция сиденья (codici 0:11, 9:1, …)». I moduli si contano invece di
         ripeterli, i codici restano perché sono l'unico appiglio per capire a posteriori
         *cosa* è andato storto. Se la struttura non è quella attesa si torna al grezzo:
         meglio illeggibile che inventato."""
@@ -1442,7 +1442,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
         if not (isinstance(result, dict) and result.get("online")):
             if self._auto_e_sveglia():
                 return  # nel frattempo è arrivato un messaggio MQTT → già sveglia
-            emit("Sveglia SMS non efficace → ripiego su Localizza (vehicleLocation)…")
+            emit("Пробуждение по SMS не сработало → пробую запрос позиции (vehicleLocation)…")
             try:
                 self._send_command("localizza")
             except Exception as err:  # noqa: BLE001 — il fallback non deve far fallire la sveglia
@@ -1622,7 +1622,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
         # 1) lettura immediata: se l'HV è già acceso, è già tutto fresco
         await self.async_probe(force=True)
         if self._is_hv_on():
-            emit("Stato aggiornato — alta tensione già accesa ✅")
+            emit("Статус обновлён — питание уже включено ✅")
             return
 
         # 2) accendi il clima per svegliare l'alta tensione
@@ -1650,7 +1650,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
             await self.async_send_command("clima_off")
         except Exception as err:  # noqa: BLE001
             _LOGGER.debug("[refresh] spegnimento clima fallito: %s", err)
-        emit("Stato aggiornato con dati reali ✅" if got
+        emit("Статус обновлён актуальными данными ✅" if got
              else "Автомобиль не вышел на связь вовремя — попробуйте ещё раз или данные обновятся в поездке")
 
     def is_pure_electric(self) -> bool:
@@ -1901,7 +1901,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
 
         auto = self.entry.data.get(CONF_VEHICLE_NAME) or self.vin or "Omoda 9 / Jaecoo"
         if (self.hass.config.language or "en").split("-")[0] == "it":
-            titolo = f"{auto}: sessione scaduta"
+            titolo = f"{auto}: сессия истекла"
             testo = (
                 f"L'integrazione non riesce più a parlare con l'auto: comandi e sensori "
                 f"restano fermi finché non riautentichi.\n\n"
@@ -1952,7 +1952,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
         from .core import session as SESSION
         msgs: list[str] = []
         ok = bool(SESSION.request_otp(self.ctx, emit=msgs.append))
-        detail = msgs[-1] if msgs else ("richiesta inviata" if ok else "отправка: не выполнено")
+        detail = msgs[-1] if msgs else ("запрос отправлен" if ok else "отправка: не выполнено")
         self._update({"session_detail": detail})
         return ok, detail
 

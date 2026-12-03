@@ -68,7 +68,7 @@ class Omoda9Climate(Omoda9Entity, ClimateEntity, RestoreEntity):
         # entity_id FORZATO a climate.omoda9_clima (come le altre entità del componente,
         # altrimenti HA lo deriva "sporco" col nome device: climate.omoda_9_omoda9_clima).
         # unique_id distinto dal vecchio switch (suffix "climate") → entità nuova, non rename.
-        super().__init__(coord, "Omoda9 Clima", "climate", entity_id_format=ENTITY_ID_FORMAT)
+        super().__init__(coord, "Omoda9 Климат", "climate", entity_id_format=ENTITY_ID_FORMAT)
         lo, hi, step = coord.climate_limits()
         self._attr_min_temp = lo
         self._attr_max_temp = hi
@@ -143,7 +143,7 @@ class Omoda9Climate(Omoda9Entity, ClimateEntity, RestoreEntity):
             await self.coordinator.async_send_command(key, self._params())
             inviato = True
         except Exception as err:  # noqa: BLE001
-            raise HomeAssistantError(f"Comando clima не выполнено: {err}") from err
+            raise HomeAssistantError(f"Ошибка команды климата: {err}") from err
         finally:
             if not inviato:
                 self._opt_on = None

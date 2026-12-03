@@ -551,9 +551,9 @@ NOMI_CAMPO = {
     "steerWheelHeatSwitch": "volante", "frontWindshieldHeat": "parabrezza",
     "backDefrosting": "lunotto", "airPurControlType": "purificatore",
     "frontDefrosting": "disappannamento",
-    "mSeatHeating": "sedile guida", "pSeatHeating": "sedile passeggero",
+    "mSeatHeating": "сиденье водителя", "pSeatHeating": "sedile passeggero",
     "blSeatHeating": "sedile post. SX", "brSeatHeating": "sedile post. DX",
-    "mSeatAiry": "aria sedile guida", "pSeatAiry": "aria sedile passeggero",
+    "mSeatAiry": "aria сиденье водителя", "pSeatAiry": "aria sedile passeggero",
     "blSeatAiry": "aria sedile post. SX", "brSeatAiry": "aria sedile post. DX",
 }
 
@@ -630,7 +630,7 @@ def durata_ammessa(minuti, durate) -> int | None:
 # che ha un timer. Il campo `times` compare anche su `seatControl` (8 comandi), sulla
 # resistenza del parabrezza e su quella del lunotto: sono durate di riscaldatori elettrici,
 # che la scheda non governa con questo campo (ne ha altri, es. `maxEngineDuration`).
-# Correggerle contro l'insieme dell'aria accorcerebbe il sedile riscaldato per una regola
+# Correggerle contro l'insieme dell'aria accorcerebbe il подогрев сиденья per una regola
 # che non lo riguarda — invisibile sull'Omoda 9 (tutto 15), sbagliato su un'altra vettura.
 _ENDPOINT_ARIA = ("airControl", "coolingControl", "heatingControl")
 
