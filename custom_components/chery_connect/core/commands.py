@@ -55,13 +55,13 @@ COMMANDS = [
     # clima ON/OFF: temperatura e durata sono PARAMETRICHE (le passa la climate entity via
     # `params`); i valori nel body sono solo i default se invocato senza override.
     ("clima_on",  {"endpoint": "airControl",
-                   "body": {"airControlType": "1", "airType": "1", "temperature": "21.0", "times": "15"},
+                   "body": {"airControlType": "1", "airType": "1", "temperature": "21.0", "times": "10"},
                    "name": "Clima acceso", "icon": "mdi:air-conditioner", "group": "Clima"}),
     ("clima_off", {"endpoint": "airControl",
-                   "body": {"airControlType": "0", "airType": "1", "temperature": "21.0", "times": "15"},
+                   "body": {"airControlType": "0", "airType": "1", "temperature": "21.0", "times": "10"},
                    "name": "Clima spento", "icon": "mdi:air-conditioner", "group": "Clima"}),
     ("defrost_parabrezza", {"endpoint": "frontWindshieldControl",
-                   "body": {"frontWindshieldHeat": "1", "times": "15"},
+                   "body": {"frontWindshieldHeat": "1", "times": "10"},
                    "name": "Sbrina parabrezza", "icon": "mdi:car-defrost-front", "group": "Clima"}),
     ("defrost_parabrezza_off", {"endpoint": "frontWindshieldControl",
                    "body": {"frontWindshieldHeat": "0"},
@@ -81,13 +81,13 @@ COMMANDS = [
     # nostro default. Deviazione deliberata, non una svista.
     ("disappanna_parabrezza", {"endpoint": "airControl",
                    "body": {"airControlType": "1", "airType": "1", "frontDefrosting": "1",
-                            "temperature": "21.0", "times": "15"},
+                            "temperature": "21.0", "times": "10"},
                    "name": "Disappanna parabrezza", "icon": "mdi:car-defrost-front", "group": "Clima"}),
     ("disappanna_parabrezza_off", {"endpoint": "airControl",
-                   "body": {"airControlType": "0", "airType": "1", "temperature": "21.0", "times": "15"},
+                   "body": {"airControlType": "0", "airType": "1", "temperature": "21.0", "times": "10"},
                    "name": "Disappanna parabrezza OFF", "icon": "mdi:car-defrost-front", "group": "Clima"}),
     ("defrost_lunotto", {"endpoint": "backDefrostingControl",
-                   "body": {"backDefrosting": "1", "times": "15"},
+                   "body": {"backDefrosting": "1", "times": "10"},
                    "name": "Sbrina lunotto", "icon": "mdi:car-defrost-rear", "group": "Clima"}),
     ("defrost_lunotto_off", {"endpoint": "backDefrostingControl",
                    "body": {"backDefrosting": "0"},
@@ -99,13 +99,13 @@ COMMANDS = [
                    "body": {"controlType": "0"},
                    "name": "Volante riscaldato OFF", "icon": "mdi:steering", "group": "Clima"}),
     ("sedile_guida_caldo", {"endpoint": "seatControl",
-                   "body": {"mSeatHeating": "3", "times": "15"},
+                   "body": {"mSeatHeating": "3", "times": "10"},
                    "name": "Sedile guida riscaldato", "icon": "mdi:car-seat-heater", "group": "Clima"}),
     ("sedile_guida_caldo_off", {"endpoint": "seatControl",
                    "body": {"mSeatHeating": "0"},
                    "name": "Sedile guida riscaldato OFF", "icon": "mdi:car-seat-heater", "group": "Clima"}),
     ("sedile_guida_aria", {"endpoint": "seatControl",
-                   "body": {"mSeatAiry": "3", "times": "15"},
+                   "body": {"mSeatAiry": "3", "times": "10"},
                    "name": "Sedile guida ventilato", "icon": "mdi:car-seat-cooler", "group": "Clima"}),
     ("sedile_guida_aria_off", {"endpoint": "seatControl",
                    "body": {"mSeatAiry": "0"},
@@ -114,37 +114,37 @@ COMMANDS = [
     # confermati dal bean CVSeatControlReqBean (p=passeggero, bl=post.SX, br=post.DX).
     # Posteriore centrale: il bean NON ha un parametro dedicato → nessun comando.
     ("sedile_passeggero_caldo", {"endpoint": "seatControl",
-                   "body": {"pSeatHeating": "3", "times": "15"},
+                   "body": {"pSeatHeating": "3", "times": "10"},
                    "name": "Sedile passeggero riscaldato", "icon": "mdi:car-seat-heater", "group": "Clima"}),
     ("sedile_passeggero_caldo_off", {"endpoint": "seatControl",
                    "body": {"pSeatHeating": "0"},
                    "name": "Sedile passeggero riscaldato OFF", "icon": "mdi:car-seat-heater", "group": "Clima"}),
     ("sedile_passeggero_aria", {"endpoint": "seatControl",
-                   "body": {"pSeatAiry": "3", "times": "15"},
+                   "body": {"pSeatAiry": "3", "times": "10"},
                    "name": "Sedile passeggero ventilato", "icon": "mdi:car-seat-cooler", "group": "Clima"}),
     ("sedile_passeggero_aria_off", {"endpoint": "seatControl",
                    "body": {"pSeatAiry": "0"},
                    "name": "Sedile passeggero ventilato OFF", "icon": "mdi:car-seat-cooler", "group": "Clima"}),
     ("sedile_post_sx_caldo", {"endpoint": "seatControl",
-                   "body": {"blSeatHeating": "3", "times": "15"},
+                   "body": {"blSeatHeating": "3", "times": "10"},
                    "name": "Sedile post. SX riscaldato", "icon": "mdi:car-seat-heater", "group": "Clima"}),
     ("sedile_post_sx_caldo_off", {"endpoint": "seatControl",
                    "body": {"blSeatHeating": "0"},
                    "name": "Sedile post. SX riscaldato OFF", "icon": "mdi:car-seat-heater", "group": "Clima"}),
     ("sedile_post_sx_aria", {"endpoint": "seatControl",
-                   "body": {"blSeatAiry": "3", "times": "15"},
+                   "body": {"blSeatAiry": "3", "times": "10"},
                    "name": "Sedile post. SX ventilato", "icon": "mdi:car-seat-cooler", "group": "Clima"}),
     ("sedile_post_sx_aria_off", {"endpoint": "seatControl",
                    "body": {"blSeatAiry": "0"},
                    "name": "Sedile post. SX ventilato OFF", "icon": "mdi:car-seat-cooler", "group": "Clima"}),
     ("sedile_post_dx_caldo", {"endpoint": "seatControl",
-                   "body": {"brSeatHeating": "3", "times": "15"},
+                   "body": {"brSeatHeating": "3", "times": "10"},
                    "name": "Sedile post. DX riscaldato", "icon": "mdi:car-seat-heater", "group": "Clima"}),
     ("sedile_post_dx_caldo_off", {"endpoint": "seatControl",
                    "body": {"brSeatHeating": "0"},
                    "name": "Sedile post. DX riscaldato OFF", "icon": "mdi:car-seat-heater", "group": "Clima"}),
     ("sedile_post_dx_aria", {"endpoint": "seatControl",
-                   "body": {"brSeatAiry": "3", "times": "15"},
+                   "body": {"brSeatAiry": "3", "times": "10"},
                    "name": "Sedile post. DX ventilato", "icon": "mdi:car-seat-cooler", "group": "Clima"}),
     ("sedile_post_dx_aria_off", {"endpoint": "seatControl",
                    "body": {"brSeatAiry": "0"},
@@ -884,6 +884,12 @@ def send(ctx, cmd_key, emit=lambda m: None, params=None, avvisa=None):
                     _setpoint_da_posizione(body, ctx.caps)
                 _limita_temperatura(body, ctx.caps)
                 _adatta_durata(endpoint, body, ctx.caps)
+                if "omoda.dev" in (ctx.bff or "") and "times" in body:
+                    try:
+                        if int(float(str(body["times"]))) > 10:
+                            body["times"] = "10"
+                    except Exception:
+                        body["times"] = "10"
 
             # Quello che NON sappiamo, detto solo al log. `times` somiglia alla voce 2044, ma
             # somigliare non è mappare: il corpo non si tocca (vedi `permessi.SOSPETTI_NON_MAPPATI`).
