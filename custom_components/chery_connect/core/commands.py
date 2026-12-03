@@ -238,7 +238,7 @@ COMMANDS = [
     # Richiesta posizione GPS: NON attua nulla; l'auto risponde con un push MQTT serviceType 1301
     # (lat/lon) che il bridge cabla nel device_tracker. È il metodo dell'app per la posizione a riposo.
     ("localizza", {"endpoint": "vehicleLocation", "body": {},
-                   "name": "Localizza auto (GPS)", "icon": "mdi:crosshairs-gps", "group": "Altro"}),
+                   "name": "Найти авто (GPS)", "icon": "mdi:crosshairs-gps", "group": "Altro"}),
 
     # — Sicurezza — Antifurto (theftAlarm). Avvisi+sirena per movimento non autorizzato,
     # scasso porte, rottura finestrini (descr. ufficiale app). NB: vive su /act (NON
