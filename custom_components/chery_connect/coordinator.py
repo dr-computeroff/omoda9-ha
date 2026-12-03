@@ -1057,7 +1057,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
         if reason and Omoda9Coordinator._solo_clima(reason):
             return ("Команда получена авто — примечание: "
                     f"{Omoda9Coordinator._descrivi_reason(reason)}. "
-                    "Da sola non indica un guasto.")[:255]
+                    "Само по себе это не является неисправностью.")[:255]
         if reason:  # l'auto segnala uno o più moduli che non hanno eseguito
             return ("Выполнено частично ⚠️ — авто сообщает о проблеме: "
                     f"{Omoda9Coordinator._descrivi_reason(reason)}")[:255]
