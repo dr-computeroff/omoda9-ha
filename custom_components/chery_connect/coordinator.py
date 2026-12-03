@@ -1055,17 +1055,17 @@ class Omoda9Coordinator(DataUpdateCoordinator):
         result = str(data.get("result", "")).strip()
         reason = data.get("reason")
         if reason and Omoda9Coordinator._solo_clima(reason):
-            return ("Comando ricevuto dall'auto — unica segnalazione: "
+            return ("Команда получена авто — примечание: "
                     f"{Omoda9Coordinator._descrivi_reason(reason)}. "
                     "Da sola non indica un guasto.")[:255]
         if reason:  # l'auto segnala uno o più moduli che non hanno eseguito
-            return ("Eseguito solo in parte ⚠️ — l'auto segnala un problema su: "
+            return ("Выполнено частично ⚠️ — авто сообщает о проблеме: "
                     f"{Omoda9Coordinator._descrivi_reason(reason)}")[:255]
         if result == "5":
-            return "Comando in esecuzione sull'auto… ⏳"
+            return "Команда выполняется автомобилем… ⏳"
         if result in ("1", "2"):
             return "Команда выполнена и подтверждена автомобилем ✅"
-        return f"Conferma ricevuta dall'auto (codice esito {result or '?'})"[:255]
+        return f"Подтверждение получено от авто (код ответа {result or '?'})"[:255]
 
     def _update(self, patch: dict) -> None:
         """Aggiorna self.data e notifica le entità (thread-safe dal thread paho)."""
@@ -1212,7 +1212,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
             await asyncio.wait_for(self._cmd_gate.acquire(), timeout=COMMAND_QUEUE_WAIT)
         except asyncio.TimeoutError as err:
             raise HomeAssistantError(
-                "L'auto è ancora impegnata coi comandi precedenti — riprova tra qualche istante."
+                "Автомобиль ещё занят предыдущей командой — повторите через несколько секунд."
             ) from err
         t0 = time.monotonic()
         # ⚠️ Il rilascio dello slot NON può stare solo nei rami che si vedono. Prima era
@@ -1300,7 +1300,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
             # it is, it reads as a failure ("HTTP 200 A00082 …") and the "command failed"
             # blueprint pushes it to the phone, seconds before the retry succeeds.
             if busy_will_retry and any(code in m for code in CMD.RETRYABLE_CODES):
-                m = ("Auto occupata con un altro comando: riprovo appena si libera ⏳ · "
+                m = ("Автомобиль занят другой командой: повторю, как освободится ⏳ · "
                      "Car busy with another command: retrying as soon as it is free")
             msgs.append(m)
             _LOGGER.info("[cmd] %s", m)
@@ -1626,11 +1626,11 @@ class Omoda9Coordinator(DataUpdateCoordinator):
             return
 
         # 2) accendi il clima per svegliare l'alta tensione
-        emit("Accendo il clima per ~1 min per leggere i dati reali (odometro/batteria)…")
+        emit("Включаю климат на ~1 мин для чтения актуальных данных (пробег/АКБ)…")
         try:
             await self.async_send_command("clima_on")
         except Exception as err:  # noqa: BLE001
-            emit(f"Non riesco ad accendere il clima: {err}")
+            emit(f"Не удалось включить климат: {err}")
             return
 
         # 3) leggi il realtime finché l'alta tensione non è su (max ~2,5 min)
@@ -1651,7 +1651,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
         except Exception as err:  # noqa: BLE001
             _LOGGER.debug("[refresh] spegnimento clima fallito: %s", err)
         emit("Stato aggiornato con dati reali ✅" if got
-             else "L'auto non si è accesa in tempo — riprova, o si aggiornerà al prossimo viaggio")
+             else "Автомобиль не вышел на связь вовремя — попробуйте ещё раз или данные обновятся в поездке")
 
     def is_pure_electric(self) -> bool:
         """True SOLO per un BEV confermato dal backend (`powerType == 0`).

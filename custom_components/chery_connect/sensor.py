@@ -477,7 +477,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEnt
     ents += [Omoda9RealtimeSensor(coord, s) for s in specs]
     ents.append(Omoda9SessionStatus(coord))
     # — sensori diagnostici (parità col bridge) —
-    ents.append(Omoda9TextSensor(coord, "Omoda9 Esito comando", "cmd_status", "cmd_status", "mdi:car-cog"))
+    ents.append(Omoda9TextSensor(coord, "Omoda9 Результат команды", "cmd_status", "cmd_status", "mdi:car-cog"))
     ents.append(Omoda9TextSensor(coord, "Omoda9 Esito sveglia", "wake_status", "wake_status", "mdi:car-connected"))
     ents.append(Omoda9TextSensor(coord, "Omoda9 Esito sonda posizione", "probe_status", "probe_status", "mdi:crosshairs-gps"))
     ents.append(Omoda9TimestampSensor(coord, "Omoda9 Ultimo contatto", "lastseen", "last_seen", "mdi:car-clock"))
