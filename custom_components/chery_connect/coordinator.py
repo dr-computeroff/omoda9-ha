@@ -569,7 +569,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
             if rinnovato:
                 _LOGGER.debug("[keepalive] token rinnovato in anticipo")
             elif motivo not in ("non_serve", "non_determinabile"):
-                _LOGGER.debug("[keepalive] rinnovo anticipato non riuscito: %s", motivo)
+                _LOGGER.debug("[keepalive] rinnovo anticipato не выполнено: %s", motivo)
             ok, detail = await self.async_check_session()
             _LOGGER.debug("[keepalive] sessione %s — %s", "ok" if ok else "KO", detail)
         except Exception as err:  # noqa: BLE001 — un errore di rete non deve fermare il timer
@@ -1167,7 +1167,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
         try:
             await self.async_send_command("localizza")
         except Exception as err:  # noqa: BLE001
-            _LOGGER.debug("[sveglia] localizza non riuscito: %s", err)
+            _LOGGER.debug("[sveglia] localizza не выполнено: %s", err)
 
     async def async_assicura_sveglia(self) -> None:
         """Sveglia l'auto UNA volta sola: chi arriva mentre un `localizza` è già in volo
@@ -1952,7 +1952,7 @@ class Omoda9Coordinator(DataUpdateCoordinator):
         from .core import session as SESSION
         msgs: list[str] = []
         ok = bool(SESSION.request_otp(self.ctx, emit=msgs.append))
-        detail = msgs[-1] if msgs else ("richiesta inviata" if ok else "отправка: non riuscito")
+        detail = msgs[-1] if msgs else ("richiesta inviata" if ok else "отправка: не выполнено")
         self._update({"session_detail": detail})
         return ok, detail
 

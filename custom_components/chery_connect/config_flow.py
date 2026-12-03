@@ -324,7 +324,7 @@ def _discover(hass: HomeAssistant, data: dict) -> tuple[bool, str, list[str], st
         ctx = _ctx_del_flow(hass, data, token_path=_pending_token_path(hass))
         ut, tu = wake._bff_login(ctx)
         if not ut:
-            return False, "", [], "login backend non riuscito"
+            return False, "", [], "login backend не выполнено"
         if "omoda.dev" in (ctx.bff or ""):
             access = wake._access_token(ctx)
             r = requests.get(ctx.bff + "/telematics/v1/chery/vehicle",

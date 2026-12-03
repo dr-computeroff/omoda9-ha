@@ -105,7 +105,7 @@ DATA_CLIMATE_MIN = "climate_min_temp"
 DATA_CLIMATE_MAX = "climate_max_temp"
 DATA_CLIMATE_STEP = "climate_temp_step"
 # Estremi LO/HI: le posizioni oltre il range normale (sull'Omoda 9: 15.0 e 31.0, contro un
-# range 16-30). Sono i valori che le macro "Raffredda tutto"/"Riscalda tutto" spediscono per
+# range 16-30). Sono i valori che le macro "Охладить всё"/"Прогреть всё" spediscono per
 # dire «il massimo che questa vettura sa fare», e fino alla v1.12.1 erano cablati a mano.
 # Presenti SOLO se il backend dichiara `isHaveLoAndHi`: senza LO/HI gli estremi coincidono
 # con min/max e non serve una chiave in più.

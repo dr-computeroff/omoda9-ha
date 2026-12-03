@@ -56,16 +56,16 @@ COMMANDS = [
     # `params`); i valori nel body sono solo i default se invocato senza override.
     ("clima_on",  {"endpoint": "airControl",
                    "body": {"airControlType": "1", "airType": "1", "temperature": "21.0", "times": "10"},
-                   "name": "Clima acceso", "icon": "mdi:air-conditioner", "group": "Clima"}),
+                   "name": "Климат включён", "icon": "mdi:air-conditioner", "group": "Clima"}),
     ("clima_off", {"endpoint": "airControl",
                    "body": {"airControlType": "0", "airType": "1", "temperature": "21.0", "times": "10"},
-                   "name": "Clima spento", "icon": "mdi:air-conditioner", "group": "Clima"}),
+                   "name": "Климат выключен", "icon": "mdi:air-conditioner", "group": "Clima"}),
     ("defrost_parabrezza", {"endpoint": "frontWindshieldControl",
                    "body": {"frontWindshieldHeat": "1", "times": "10"},
-                   "name": "Sbrina parabrezza", "icon": "mdi:car-defrost-front", "group": "Clima"}),
+                   "name": "Обогрев лобового стекла", "icon": "mdi:car-defrost-front", "group": "Clima"}),
     ("defrost_parabrezza_off", {"endpoint": "frontWindshieldControl",
                    "body": {"frontWindshieldHeat": "0"},
-                   "name": "Sbrina parabrezza OFF", "icon": "mdi:car-defrost-front", "group": "Clima"}),
+                   "name": "Обогрев лобового стекла ВЫКЛ", "icon": "mdi:car-defrost-front", "group": "Clima"}),
     # Disappannamento parabrezza: NON è un doppione di `defrost_parabrezza`. Sono due funzioni che
     # l'auto tiene distinte, con campo di stato proprio ciascuna:
     #   frontWindshieldControl → `frontWindshieldHeat` (riscaldamento elettrico del vetro)
@@ -162,31 +162,31 @@ COMMANDS = [
     ("clima_raffredda_on", {"endpoint": "coolingControl",
                    "body": {"airControlType": "1", "airType": "1", "temperature": "16.0", "duration": "10",
                             "mSeatAiry": "3", "pSeatAiry": "3"},
-                   "name": "Raffredda tutto", "icon": "mdi:snowflake", "group": "Clima"}),
+                   "name": "Охладить всё", "icon": "mdi:snowflake", "group": "Clima"}),
     ("clima_raffredda_off", {"endpoint": "coolingControl",
                    "body": {"airControlType": "0", "airType": "1", "temperature": "16.0", "duration": "10",
                             "mSeatAiry": "0", "pSeatAiry": "0"},
-                   "name": "Raffredda tutto OFF", "icon": "mdi:snowflake-off", "group": "Clima"}),
+                   "name": "Охладить всё ВЫКЛ", "icon": "mdi:snowflake-off", "group": "Clima"}),
     ("clima_riscalda_on", {"endpoint": "heatingControl",
                    "body": {"airControlType": "1", "airType": "1", "temperature": "30.0", "duration": "10",
                             "frontWindshieldHeat": "1", "backDefrosting": "1", "steerWheelHeatSwitch": "1",
                             "mSeatHeating": "3", "pSeatHeating": "3"},
-                   "name": "Riscalda tutto", "icon": "mdi:heat-wave", "group": "Clima"}),
+                   "name": "Прогреть всё", "icon": "mdi:heat-wave", "group": "Clima"}),
     ("clima_riscalda_off", {"endpoint": "heatingControl",
                    "body": {"airControlType": "0", "airType": "1", "temperature": "30.0", "duration": "10",
                             "frontWindshieldHeat": "0", "backDefrosting": "0", "steerWheelHeatSwitch": "0",
                             "mSeatHeating": "0", "pSeatHeating": "0"},
-                   "name": "Riscalda tutto OFF", "icon": "mdi:heat-wave", "group": "Clima"}),
+                   "name": "Прогреть всё ВЫКЛ", "icon": "mdi:heat-wave", "group": "Clima"}),
 
     # — Porte / chiusure —
     ("sblocca",   {"endpoint": "lockControl", "body": {"lockType": "1"},
-                   "name": "Sblocca porte", "icon": "mdi:lock-open-variant", "group": "Accessi"}),
+                   "name": "Открыть двери", "icon": "mdi:lock-open-variant", "group": "Accessi"}),
     ("blocca",    {"endpoint": "lockControl", "body": {"lockType": "0"},
-                   "name": "Blocca porte", "icon": "mdi:lock", "group": "Accessi"}),
+                   "name": "Закрыть двери", "icon": "mdi:lock", "group": "Accessi"}),
     ("baule_apri",  {"endpoint": "powerLiftgateControl", "body": {"controlType": "1"},
-                   "name": "Apri baule", "icon": "mdi:car-back", "group": "Accessi"}),
+                   "name": "Открыть багажник", "icon": "mdi:car-back", "group": "Accessi"}),
     ("baule_chiudi", {"endpoint": "powerLiftgateControl", "body": {"controlType": "0"},
-                   "name": "Chiudi baule", "icon": "mdi:car-back", "group": "Accessi"}),
+                   "name": "Закрыть багажник", "icon": "mdi:car-back", "group": "Accessi"}),
 
     # — Finestrini / tetto —
     ("finestrini_apri",   {"endpoint": "windowControl", "body": {"controlType": "1"},
@@ -488,7 +488,7 @@ def _messaggio_checkpassword(esito, detail: str) -> str:
                 "Rejected by the backend — this is not your PIN: the account lacks "
                 "permission for this function on this vehicle, or the request was refused. "
                 "Try again later; if it persists, logs are needed.")
-    return (f"PIN comandi rifiutato dal backend [checkPassword {detail}] — riconfiguralo "
+    return (f"PIN-код отклонён сервером [checkPassword {detail}] — riconfiguralo "
             "nelle impostazioni dell'integrazione")
 
 
@@ -939,7 +939,7 @@ def send(ctx, cmd_key, emit=lambda m: None, params=None, avvisa=None):
         esito = routing.classifica(code, routing.CONTESTO_COMANDO)
         if attempt == 1 and esito.riconia_taskid and ctx.mint_taskid:
             invalidate_taskid(ctx)
-            emit("taskId non più valido → lo rinnovo e riprovo…")
+            emit("taskId устарел → обновляю и повторяю…")
             continue
         break
 

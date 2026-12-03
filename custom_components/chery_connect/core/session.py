@@ -91,7 +91,7 @@ def check(ctx):
     except Exception:  # noqa: BLE001 — contesti ridotti nei test/diagnostica
         motivo, fresco = "", False
     if fresco and motivo.startswith("rete:"):
-        return False, f"rinnovo non riuscito per la rete ({motivo[5:]})", STATUS_NET_ERROR
+        return False, f"rinnovo не выполнено per la rete ({motivo[5:]})", STATUS_NET_ERROR
     return (False,
             "Sessione scaduta ❌ — riautentica da Home Assistant e chiedi un codice nuovo",
             STATUS_EXPIRED)

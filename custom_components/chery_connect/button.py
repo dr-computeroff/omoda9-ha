@@ -56,7 +56,7 @@ class Omoda9CommandButton(Omoda9Entity, ButtonEntity):
         try:
             await self.coordinator.async_send_command(self._key)
         except Exception:  # noqa: BLE001
-            _LOGGER.exception("Omoda9: comando «%s» non riuscito", self._key)
+            _LOGGER.exception("Omoda9: comando «%s» не выполнено", self._key)
 
 
 class Omoda9ActionButton(Omoda9Entity, ButtonEntity):

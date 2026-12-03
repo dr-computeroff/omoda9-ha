@@ -313,7 +313,7 @@ def _bff_login(ctx, _allow_refresh=True):
             return None, None
         rinnovato, motivo = _refresh_token_detail(ctx)
         _LOGGER.warning("Omoda9 login BFF: rinnovo automatico %s%s.",
-                        "riuscito" if rinnovato else "non riuscito",
+                        "riuscito" if rinnovato else "не выполнено",
                         "" if rinnovato else f" ({motivo or 'senza motivo'})")
         if rinnovato:
             return _bff_login(ctx, _allow_refresh=False)
